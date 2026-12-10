@@ -1,7 +1,7 @@
-# 🎮 치지직 대규모 시청자 추첨 & 룰렛 & 실시간 투표 & 포켓몬 배틀/퀴즈 쇼 플랫폼 (Chzzk Interactive Hub) v5.4.1
+# 🎮 치지직 대규모 시청자 추첨 & 룰렛 & 실시간 투표 & 포켓몬 배틀/퀴즈 쇼 플랫폼 (Chzzk Interactive Hub) v5.5.0
 
 ![Chzzk WebSocket Live](https://img.shields.io/badge/Chzzk-WebSocket%20Live-00ffa3?style=for-the-badge&logo=naver)
-![Version](https://img.shields.io/badge/Release-v5.4.1-purple?style=for-the-badge)
+![Version](https://img.shields.io/badge/Release-v5.5.0-purple?style=for-the-badge)
 ![Python](https://img.shields.io/badge/Python-3.9+-3776AB?style=for-the-badge&logo=python&logoColor=white)
 ![HTML5 Canvas](https://img.shields.io/badge/HTML5-Canvas%20%26%20Audio-E34F26?style=for-the-badge&logo=html5&logoColor=white)
 ![License](https://img.shields.io/badge/License-MIT-blue?style=for-the-badge)
@@ -20,7 +20,7 @@
 | **02. 아키텍처 및 실시간 프로토콜 명세서** | Python 로컬 프록시, 치지직 REST API, 웹소켓 패킷(CMD 100/10000/93101), 상태 머신 | [🏗️ 아키텍처 바로가기](docs/02_architecture_and_protocol_design_ko.md) |
 | **03. 온보딩 시작 화면 및 검색 엔진 설계서** | Welcome 화면 UI, 실시간 타이핑 디바운스(250ms), 팔로워 순 정렬 알고리즘, 뷰 전환 흐름 | [🔍 검색 설계서 바로가기](docs/03_welcome_onboarding_and_search_design_ko.md) |
 | **04. 도킹 실시간 채팅 사이드바 및 미러링 명세서** | 2열 분할 레이아웃, 구독자/치즈 필터, 피드 내 실시간 검색, 스마트 스크롤 락, 팝아웃 창 연동 | [💬 채팅창 명세 바로가기](docs/04_realtime_chat_sidebar_and_mirror_ko.md) |
-| **05. 포켓몬 배틀 & 퀴즈 쇼 엔진 명세서** | 258마리 포켓몬 데이터, 진영 대항전, 데미지/상성 공식, 메가진화, 4대 퀴즈, 블라인드 투표 | [🎮 게임 엔진 바로가기](docs/05_pokemon_battle_and_quiz_engine_ko.md) |
+| **05. 포켓몬 배틀 & 퀴즈 쇼 엔진 명세서** | 284마리 포켓몬 데이터(레귤레이션 M-D), 진영 대항전, 데미지/상성 공식, 메가진화, 4대 퀴즈, 블라인드 투표 | [🎮 게임 엔진 바로가기](docs/05_pokemon_battle_and_quiz_engine_ko.md) |
 | **06. 빌드, 패키징 및 배포 가이드** | Windows 단일 실행 파일(`치지직추첨기.exe`) PyInstaller 빌드, 프로세스 락 해제, 소스 실행 | [📦 빌드 가이드 바로가기](docs/06_build_and_packaging_guide_ko.md) |
 | **07. v4.8.0 릴리즈 노트** | v4.8.0 신규 기능, UI/UX 개선 내역, 버그 수정 및 안정화 패치 요약 | [🚀 릴리즈 노트 바로가기](docs/07_release_notes_v4.8.0_ko.md) |
 | **08. v4.8.3 릴리즈 노트** | 스트리머 비밀 조작 모드, 자동 블라인드, 단축키, 취소 토글, 클릭 안정성 패치 | [🚀 v4.8.3 릴리즈 노트 바로가기](docs/08_release_notes_v4.8.3_ko.md) |
@@ -32,6 +32,14 @@
 | **14. v5.3.0 릴리즈 노트** | 전 메뉴(포켓몬 배틀/찌리리공/포켓몬 퀴즈/실시간 투표/룰렛/채팅창) 정밀 검수 패치 및 포켓몬 본가 공식 배틀 룰 동기화 | [🚀 v5.3.0 릴리즈 노트 바로가기](docs/14_release_notes_v5.3.0_ko.md) |
 | **15. v5.4.0 릴리즈 노트** | 모듈 아키텍처 분리, 보안·공정성·웹소켓 하드닝, 비동기 모달/세션 복구/OBS 크로마키/전역 음소거, rAF 배치 렌더링 & Gzip 캐싱 | [🚀 v5.4.0 릴리즈 노트 바로가기](docs/15_release_notes_v5.4.0_ko.md) |
 | **16. v5.4.1 릴리즈 노트** | 전 모듈 정밀 코드 리뷰 및 재검수 패치 (퀴즈 스피드 판정·리전폼 마스킹, 배틀 스텔스록/돌격조끼/타이머 가드, 룰렛·투표·세션 정합성, Gzip ETag/304) | [🚀 v5.4.1 릴리즈 노트 바로가기](docs/16_release_notes_v5.4.1_ko.md) |
+| **17. v5.5.0 릴리즈 노트** | 포챔스 레귤레이션 M-D(Ver. 1.3.0) 공식 284마리·신규 메가진화 4종·실전 도구 10종·타오르는불꽃 승계·독폭주 2.0배 등 배틀 엔진 최신화 | [🚀 v5.5.0 릴리즈 노트 바로가기](docs/17_release_notes_v5.5.0_ko.md) |
+
+## 🌟 v5.5.0 주요 신규 및 개선 사항 (What's New in v5.5.0)
+
+- **🏆 포챔스 레귤레이션 M-D 공식 284마리 & 메가진화/도구 확장**: 기존 258마리에 신규 22종 + `개굴닌자 (유대변화)` + `싸리용` 3폼(총 284엔트리)을 추가하고, `메가히드런`·폼별 `메가싸리용` 3종·`메가라티아스`·`메가라티오스`(총 87개 메가진화)와 신규 도구 10종(메가스톤 2종 + `구애머리띠`·`구애안경`·`돌격조끼`·`약점보험`·`화염구슬`·`맹독구슬`·`주눅구슬`·`흉내허브`, 총 194종)을 반영했습니다.
+- **⚔️ Ver. 1.3.0 공식 배틀 규칙 & 신규 특성·도구 구현**: `타오르는불꽃` 부스트의 메가진화 승계, `독폭주` 2.0배 상향, `꾸덕꾸덕굳기`·`특상`·`유대변화`·`변환자재`·`마중물`·`트랜지스터`·`용의턱`·`슬로스타트` 등 신규 특성, `화염구슬`/`맹독구슬`/`주눅구슬`/`흉내허브`, `스톤샤워` 명중 95%·풀죽음 20% 및 어써러셔·싸리용 기술폭 조정을 적용했습니다.
+- **🎨 로컬 도트 스프라이트·아이콘 70개 내장 (외부 CDN 의존 0)**: 신규 종·폼·`메가히드런`·`메가싸리용` 3폼 앞/뒤 `96x96` 도트 60개 및 신규 도구 아이콘 10개를 로컬 에셋(`public/pokemon/`, `public/items/`)으로 내장해 전체 651개 PNG를 오프라인에서도 즉시 로드합니다.
+- **❓ 포켓몬 퀴즈 쇼 284종 동기화 & 폼 기본명/초성 별칭 지원**: `pokemon_quiz_data.json`을 284마리 기준으로 재생성하고, 폼 포켓몬 문제에서 기본 종명 및 초성 별칭(`싸리용`/`ㅆㄹㅇ`, `개굴닌자`/`ㄱㄱㄴㅈ`) 정답 판정을 지원합니다.
 
 ## 🌟 v5.4.1 주요 신규 및 개선 사항 (What's New in v5.4.1)
 
@@ -284,7 +292,7 @@
 - **원클릭 룰렛 변환 & 명단 엑셀 추출**: 투표 결과를 즉시 룰렛 항목으로 전환하거나 참여자 명단 다운로드
 
 ### ⚔️ 4. 포켓몬 배틀 (Pokemon Battle Hub)
-- **235마리 챔피언스 풀 & Regulation M-B 152종 도구 & 46종 메가진화 & 기술별 PP 시스템**: 구애시리즈, 기합의띠, 돌격조끼, 생명의구슬, 자뭉열매, 먹밥, 메가스톤, 기술별 PP 차감 및 발버둥 완벽 구현
+- **284마리 챔피언스 풀 & Regulation M-D 194종 도구 & 87종 메가진화 & 기술별 PP 시스템**: 구애시리즈, 기합의띠, 돌격조끼, 약점보험, 화염/맹독/주눅구슬, 흉내허브, 자뭉열매, 먹밥, 메가스톤, 기술별 PP 차감 및 발버둥 완벽 구현
 - **🔥 3v3 팀 엔트리 교체 배틀 & 👑 1v1 단판 에이스 배틀**:
   - 엔트리 구성, 선발/후발 교체, 포켓몬/지닌도구 양팀 전체 랜덤
 - **동시 턴 선택 & 시청자 실시간 집단지성 투표**:
@@ -338,8 +346,8 @@ pyinstaller 치지직추첨기.spec --noconfirm
 | **치지직 방송 API** | **[NAVER CHZZK](https://chzzk.naver.com/)** | 치지직 공식 Search API, Live Detail REST API 및 실시간 채팅 웹소켓 연동 |
 | **포켓몬 기술 애니메이션** | **[PokéRogue](https://github.com/pagefaultgames/pokerogue) / [pokerogue-assets](https://github.com/pagefaultgames/pokerogue-assets)** | 4/5세대(NDS) 원작 스타일 2D 도트 기술 애니메이션 프레임 데이터(JSON 72종) 및 스프라이트 시트(PNG 49종) |
 | **포켓몬 배틀 공식 룰** | **Pokémon Generation IV/V Battle Mechanics** | 상태이상(화상/마비/독/얼음), 랭크업/다운, 장판기(스텔스록), 흡혈, 반동, 길동무 등 본가 공식 전투 규칙 및 상성 공식 |
-| **포켓몬 데이터** | **[PokéAPI](https://pokeapi.co/)** | 포켓몬 235마리 공식 도감 번호, 기본 종족치, 타입, 도감 설명, 울음소리(Cries) 및 기술 메타데이터 |
-| **포켓몬 스프라이트** | **[Pokémon Showdown](https://play.pokemonshowdown.com/)** | 포켓몬 배틀 전면 애니메이션 스프라이트 및 스트리머 진영 전용 메가진화 46종 후방(Back) 스프라이트 에셋 |
+| **포켓몬 데이터** | **[PokéAPI](https://pokeapi.co/)** | 포켓몬 284마리 공식 도감 번호, 기본 종족치, 타입, 도감 설명, 울음소리(Cries) 및 기술 메타데이터 |
+| **포켓몬 스프라이트** | **[Pokémon Showdown](https://play.pokemonshowdown.com/)** | 포켓몬 배틀 전면 애니메이션 스프라이트 및 스트리머 진영 전용 메가진화 87종 후방(Back) 스프라이트 에셋 |
 | **포켓몬 위키** | **[Bulbapedia](https://bulbapedia.bulbagarden.net/)** / **[포켓몬 위키](https://pokemon.fandom.com/ko/)** | 포켓몬 및 기술/지닌도구 한국어 공식 번역명, 8~9세대 공식 도감 설명, 18개 상성 타입 차트 및 메가진화 레퍼런스 |
 | **미니게임 규칙** | **Pokémon HeartGold / SoulSilver** | 5×5 찌리리공 뒤집기 (Voltorb Flip) 미니게임 규칙 및 코인/지뢰 계산 알고리즘 |
 | **오디오 엔진** | **[Web Audio API (MDN)](https://developer.mozilla.org/ko/docs/Web/API/Web_Audio_API)** | 외부 음원 파일 의존성 없는 브라우저 내장 오디오 신디사이저 (룰렛 틱틱 사운드, 당첨 팡파레 효과음 실시간 합성) |

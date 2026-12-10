@@ -1147,7 +1147,10 @@
         }
       ],
       "sprite_front": "pokemon/68.png",
-      "sprite_back": "pokemon/68_back.png"
+      "sprite_back": "pokemon/68_back.png",
+      "abilities": [
+        "guts"
+      ]
     },
     {
       "id": 71,
@@ -2271,7 +2274,7 @@
           "type": "바위",
           "category": "물리",
           "power": 75,
-          "acc": 90,
+          "acc": 95,
           "desc": "거대한 바위들을 연달아 떨어뜨려 공격한다.",
           "pp": 10,
           "max_pp": 10
@@ -3605,7 +3608,7 @@
           "type": "바위",
           "category": "물리",
           "power": 75,
-          "acc": 90,
+          "acc": 95,
           "desc": "거대한 바위들을 연달아 떨어뜨려 공격한다.",
           "pp": 10,
           "max_pp": 10
@@ -4485,6 +4488,133 @@
       "sprite_back": "pokemon/324_back.png"
     },
     {
+      "id": 326,
+      "code": "0326-000",
+      "name": "피그킹",
+      "types": [
+        "에스퍼"
+      ],
+      "stats": {
+        "hp": 80,
+        "atk": 45,
+        "def": 65,
+        "spa": 90,
+        "spd": 110,
+        "spe": 80
+      },
+      "abilities": [
+        "thick-fat"
+      ],
+      "moves": [
+        {
+          "name": "사이코키네시스",
+          "type": "에스퍼",
+          "category": "특수",
+          "power": 90,
+          "acc": 100,
+          "desc": "강한 염동력을 상대에게 보내어 공격한다.",
+          "pp": 10,
+          "max_pp": 10
+        },
+        {
+          "name": "파워젬",
+          "type": "바위",
+          "category": "특수",
+          "power": 80,
+          "acc": 100,
+          "desc": "흑진주에서 보석처럼 반짝이는 광선을 발사한다.",
+          "pp": 20,
+          "max_pp": 20
+        },
+        {
+          "name": "기합구슬",
+          "type": "격투",
+          "category": "특수",
+          "power": 120,
+          "acc": 70,
+          "desc": "기합을 높여 혼신의 에너지를 방출한다.",
+          "pp": 5,
+          "max_pp": 5
+        },
+        {
+          "name": "명상",
+          "type": "에스퍼",
+          "category": "변화",
+          "power": 0,
+          "acc": 100,
+          "desc": "정신을 집중해 특수공격과 특수방어를 1랭크씩 올린다.",
+          "pp": 20,
+          "max_pp": 20
+        }
+      ],
+      "sprite_front": "pokemon/326.png",
+      "sprite_back": "pokemon/326_back.png"
+    },
+    {
+      "id": 330,
+      "code": "0330-000",
+      "name": "플라이곤",
+      "types": [
+        "땅",
+        "드래곤"
+      ],
+      "stats": {
+        "hp": 80,
+        "atk": 100,
+        "def": 80,
+        "spa": 80,
+        "spd": 80,
+        "spe": 100
+      },
+      "abilities": [
+        "levitate"
+      ],
+      "moves": [
+        {
+          "name": "지진",
+          "type": "땅",
+          "category": "물리",
+          "power": 100,
+          "acc": 100,
+          "desc": "대지를 뒤흔드는 충격파로 상대를 공격한다.",
+          "pp": 10,
+          "max_pp": 10
+        },
+        {
+          "name": "역린",
+          "type": "드래곤",
+          "category": "물리",
+          "power": 120,
+          "acc": 100,
+          "desc": "맹렬한 분노로 폭주하여 상대를 거세게 몰아붙인다.",
+          "pp": 10,
+          "max_pp": 10
+        },
+        {
+          "name": "용성군",
+          "type": "드래곤",
+          "category": "특수",
+          "power": 130,
+          "acc": 90,
+          "desc": "하늘에서 운석을 떨어뜨린다. 사용 후 특수공격이 크게 떨어진다.",
+          "pp": 5,
+          "max_pp": 5
+        },
+        {
+          "name": "용의춤",
+          "type": "드래곤",
+          "category": "변화",
+          "power": 0,
+          "acc": 100,
+          "desc": "신비하고 격렬한 춤을 추어 공격과 스피드를 올린다.",
+          "pp": 20,
+          "max_pp": 20
+        }
+      ],
+      "sprite_front": "pokemon/330.png",
+      "sprite_back": "pokemon/330_back.png"
+    },
+    {
       "id": 334,
       "code": "0334-000",
       "name": "파비코리",
@@ -4544,6 +4674,132 @@
       ],
       "sprite_front": "pokemon/334.png",
       "sprite_back": "pokemon/334_back.png"
+    },
+    {
+      "id": 335,
+      "code": "0335-000",
+      "name": "쟝고",
+      "types": [
+        "노말"
+      ],
+      "stats": {
+        "hp": 73,
+        "atk": 115,
+        "def": 60,
+        "spa": 60,
+        "spd": 60,
+        "spe": 90
+      },
+      "abilities": [
+        "toxic-boost"
+      ],
+      "moves": [
+        {
+          "name": "객기",
+          "type": "노말",
+          "category": "물리",
+          "power": 70,
+          "acc": 100,
+          "desc": "독·맹독·화상·마비 상태일 때 위력이 2배(140)로 폭발한다.",
+          "pp": 20,
+          "max_pp": 20
+        },
+        {
+          "name": "인파이트",
+          "type": "격투",
+          "category": "물리",
+          "power": 120,
+          "acc": 100,
+          "desc": "방어를 포기하고 품속으로 파고들어 맹타를 퍼붓는다.",
+          "pp": 5,
+          "max_pp": 5
+        },
+        {
+          "name": "탁쳐서떨구기",
+          "type": "악",
+          "category": "물리",
+          "power": 65,
+          "acc": 100,
+          "desc": "예리한 손톱으로 상대의 급소를 강타한다.",
+          "pp": 20,
+          "max_pp": 20
+        },
+        {
+          "name": "전광석화",
+          "type": "노말",
+          "category": "물리",
+          "power": 40,
+          "acc": 100,
+          "desc": "눈에 보이지 않을 정도의 고속으로 선제공격한다.",
+          "pp": 30,
+          "max_pp": 30
+        }
+      ],
+      "sprite_front": "pokemon/335.png",
+      "sprite_back": "pokemon/335_back.png"
+    },
+    {
+      "id": 336,
+      "code": "0336-000",
+      "name": "세비퍼",
+      "types": [
+        "독"
+      ],
+      "stats": {
+        "hp": 73,
+        "atk": 100,
+        "def": 60,
+        "spa": 100,
+        "spd": 60,
+        "spe": 65
+      },
+      "abilities": [
+        "infiltrator"
+      ],
+      "moves": [
+        {
+          "name": "더스트슈트",
+          "type": "독",
+          "category": "물리",
+          "power": 120,
+          "acc": 80,
+          "desc": "맹독 덩어리를 내던져 공격하며 중독을 노린다.",
+          "pp": 5,
+          "max_pp": 5
+        },
+        {
+          "name": "오물폭탄",
+          "type": "독",
+          "category": "특수",
+          "power": 90,
+          "acc": 100,
+          "desc": "더러운 오물을 발사해 공격하며 중독을 노린다.",
+          "pp": 10,
+          "max_pp": 10
+        },
+        {
+          "name": "지진",
+          "type": "땅",
+          "category": "물리",
+          "power": 100,
+          "acc": 100,
+          "desc": "강한 진동으로 주변 대지를 흔들어 타격한다.",
+          "pp": 10,
+          "max_pp": 10
+        },
+        {
+          "name": "화염방사",
+          "type": "불꽃",
+          "category": "특수",
+          "power": 90,
+          "acc": 100,
+          "desc": "세찬 불길을 뿜어 공격하며 화상을 노린다.",
+          "pp": 15,
+          "max_pp": 15
+        }
+      ],
+      "sprite_front": "pokemon/336.png",
+      "sprite_back": "pokemon/336_back.png"
     },
     {
       "id": 350,
@@ -4664,6 +4920,69 @@
       ],
       "sprite_front": "pokemon/351.png",
       "sprite_back": "pokemon/351_back.png"
+    },
+    {
+      "id": 352,
+      "code": "0352-000",
+      "name": "켈리몬",
+      "types": [
+        "노말"
+      ],
+      "stats": {
+        "hp": 60,
+        "atk": 90,
+        "def": 70,
+        "spa": 60,
+        "spd": 120,
+        "spe": 40
+      },
+      "abilities": [
+        "protean"
+      ],
+      "moves": [
+        {
+          "name": "야습",
+          "type": "고스트",
+          "category": "물리",
+          "power": 40,
+          "acc": 100,
+          "desc": "그림자를 늘려 상대의 배후를 찌르는 선공기.",
+          "pp": 30,
+          "max_pp": 30
+        },
+        {
+          "name": "드레인펀치",
+          "type": "격투",
+          "category": "물리",
+          "power": 75,
+          "acc": 100,
+          "desc": "주먹으로부터 상대의 에너지를 흡수해 체력을 회복한다.",
+          "pp": 10,
+          "max_pp": 10
+        },
+        {
+          "name": "냉동빔",
+          "type": "얼음",
+          "category": "특수",
+          "power": 90,
+          "acc": 100,
+          "desc": "얼음 광선을 발사해 상대를 얼어붙게 만든다.",
+          "pp": 10,
+          "max_pp": 10
+        },
+        {
+          "name": "스톤샤워",
+          "type": "바위",
+          "category": "물리",
+          "power": 75,
+          "acc": 95,
+          "desc": "큰 바위를 떨어뜨려 공격하며 20% 확률로 풀죽게 한다.",
+          "pp": 10,
+          "max_pp": 10
+        }
+      ],
+      "sprite_front": "pokemon/352.png",
+      "sprite_back": "pokemon/352_back.png"
     },
     {
       "id": 354,
@@ -5026,6 +5345,323 @@
       ],
       "sprite_front": "pokemon/376.png",
       "sprite_back": "pokemon/376_back.png"
+    },
+    {
+      "id": 377,
+      "code": "0377-000",
+      "name": "레지락",
+      "types": [
+        "바위"
+      ],
+      "stats": {
+        "hp": 80,
+        "atk": 100,
+        "def": 200,
+        "spa": 50,
+        "spd": 100,
+        "spe": 50
+      },
+      "abilities": [
+        "clear-body"
+      ],
+      "moves": [
+        {
+          "name": "스톤에지",
+          "type": "바위",
+          "category": "물리",
+          "power": 100,
+          "acc": 80,
+          "desc": "뾰족한 암석으로 꿰뚫어 공격한다. 급소에 맞기 쉽다.",
+          "pp": 5,
+          "max_pp": 5
+        },
+        {
+          "name": "바디프레스",
+          "type": "격투",
+          "category": "물리",
+          "power": 80,
+          "acc": 100,
+          "desc": "압도적인 방어력을 그대로 공격 위력으로 전환해 몸통으로 짓누른다.",
+          "pp": 10,
+          "max_pp": 10
+        },
+        {
+          "name": "지진",
+          "type": "땅",
+          "category": "물리",
+          "power": 100,
+          "acc": 100,
+          "desc": "대지를 뒤흔드는 충격으로 상대를 공격한다.",
+          "pp": 10,
+          "max_pp": 10
+        },
+        {
+          "name": "철벽",
+          "type": "강철",
+          "category": "변화",
+          "power": 0,
+          "acc": 100,
+          "desc": "피부를 강철처럼 단단히 굳혀 방어를 크게 올린다.",
+          "pp": 15,
+          "max_pp": 15
+        }
+      ],
+      "sprite_front": "pokemon/377.png",
+      "sprite_back": "pokemon/377_back.png"
+    },
+    {
+      "id": 378,
+      "code": "0378-000",
+      "name": "레지아이스",
+      "types": [
+        "얼음"
+      ],
+      "stats": {
+        "hp": 80,
+        "atk": 50,
+        "def": 100,
+        "spa": 100,
+        "spd": 200,
+        "spe": 50
+      },
+      "abilities": [
+        "clear-body"
+      ],
+      "moves": [
+        {
+          "name": "냉동빔",
+          "type": "얼음",
+          "category": "특수",
+          "power": 90,
+          "acc": 100,
+          "desc": "절대영도의 냉기 광선을 발사하여 공격한다.",
+          "pp": 10,
+          "max_pp": 10
+        },
+        {
+          "name": "눈보라",
+          "type": "얼음",
+          "category": "특수",
+          "power": 110,
+          "acc": 70,
+          "desc": "맹렬한 눈보라를 휘몰아쳐 상대를 얼어붙게 한다.",
+          "pp": 5,
+          "max_pp": 5
+        },
+        {
+          "name": "10만볼트",
+          "type": "전기",
+          "category": "특수",
+          "power": 90,
+          "acc": 100,
+          "desc": "강한 전격을 상대에게 날려 공격한다.",
+          "pp": 15,
+          "max_pp": 15
+        },
+        {
+          "name": "기합구슬",
+          "type": "격투",
+          "category": "특수",
+          "power": 120,
+          "acc": 70,
+          "desc": "혼신의 기합 에너지를 응축해 발사한다.",
+          "pp": 5,
+          "max_pp": 5
+        }
+      ],
+      "sprite_front": "pokemon/378.png",
+      "sprite_back": "pokemon/378_back.png"
+    },
+    {
+      "id": 379,
+      "code": "0379-000",
+      "name": "레지스틸",
+      "types": [
+        "강철"
+      ],
+      "stats": {
+        "hp": 80,
+        "atk": 75,
+        "def": 150,
+        "spa": 75,
+        "spd": 150,
+        "spe": 50
+      },
+      "abilities": [
+        "clear-body"
+      ],
+      "moves": [
+        {
+          "name": "아이언헤드",
+          "type": "강철",
+          "category": "물리",
+          "power": 80,
+          "acc": 100,
+          "desc": "강철 구체의 몸으로 들이받아 풀죽음을 노린다.",
+          "pp": 15,
+          "max_pp": 15
+        },
+        {
+          "name": "바디프레스",
+          "type": "격투",
+          "category": "물리",
+          "power": 80,
+          "acc": 100,
+          "desc": "높은 방어력을 그대로 타격력으로 삼아 압박한다.",
+          "pp": 10,
+          "max_pp": 10
+        },
+        {
+          "name": "철벽",
+          "type": "강철",
+          "category": "변화",
+          "power": 0,
+          "acc": 100,
+          "desc": "특수 금속 외피를 경화시켜 방어를 크게 올린다.",
+          "pp": 15,
+          "max_pp": 15
+        },
+        {
+          "name": "스텔스록",
+          "type": "바위",
+          "category": "변화",
+          "power": 0,
+          "acc": 100,
+          "desc": "상대 진영에 바위 함정을 깔아 교체 포켓몬에게 피해를 준다.",
+          "pp": 20,
+          "max_pp": 20
+        }
+      ],
+      "sprite_front": "pokemon/379.png",
+      "sprite_back": "pokemon/379_back.png"
+    },
+    {
+      "id": 380,
+      "code": "0380-000",
+      "name": "라티아스",
+      "types": [
+        "드래곤",
+        "에스퍼"
+      ],
+      "stats": {
+        "hp": 80,
+        "atk": 80,
+        "def": 90,
+        "spa": 110,
+        "spd": 130,
+        "spe": 110
+      },
+      "abilities": [
+        "levitate"
+      ],
+      "moves": [
+        {
+          "name": "용성군",
+          "type": "드래곤",
+          "category": "특수",
+          "power": 130,
+          "acc": 90,
+          "desc": "하늘에서 거대한 운석을 떨어뜨린다. 사용 후 특수공격이 크게 떨어진다.",
+          "pp": 5,
+          "max_pp": 5
+        },
+        {
+          "name": "사이코키네시스",
+          "type": "에스퍼",
+          "category": "특수",
+          "power": 90,
+          "acc": 100,
+          "desc": "강력한 염동력 파동으로 상대를 제압한다.",
+          "pp": 10,
+          "max_pp": 10
+        },
+        {
+          "name": "매지컬플레임",
+          "type": "불꽃",
+          "category": "특수",
+          "power": 75,
+          "acc": 100,
+          "desc": "신비한 불꽃을 내뿜어 공격하는 레귤레이션 M-D 재습득 기술.",
+          "pp": 10,
+          "max_pp": 10
+        },
+        {
+          "name": "명상",
+          "type": "에스퍼",
+          "category": "변화",
+          "power": 0,
+          "acc": 100,
+          "desc": "마음을 가라앉혀 특수공격과 특수방어를 동시에 끌어올린다.",
+          "pp": 20,
+          "max_pp": 20
+        }
+      ],
+      "sprite_front": "pokemon/380.png",
+      "sprite_back": "pokemon/380_back.png"
+    },
+    {
+      "id": 381,
+      "code": "0381-000",
+      "name": "라티오스",
+      "types": [
+        "드래곤",
+        "에스퍼"
+      ],
+      "stats": {
+        "hp": 80,
+        "atk": 90,
+        "def": 80,
+        "spa": 130,
+        "spd": 110,
+        "spe": 110
+      },
+      "abilities": [
+        "levitate"
+      ],
+      "moves": [
+        {
+          "name": "용성군",
+          "type": "드래곤",
+          "category": "특수",
+          "power": 130,
+          "acc": 90,
+          "desc": "하늘에서 거대한 운석을 떨어뜨린다. 사용 후 특수공격이 크게 떨어진다.",
+          "pp": 5,
+          "max_pp": 5
+        },
+        {
+          "name": "사이코쇼크",
+          "type": "에스퍼",
+          "category": "특수",
+          "power": 80,
+          "acc": 100,
+          "desc": "이상한 염력파를 실체화해 상대의 물리 방어력을 타격한다.",
+          "pp": 10,
+          "max_pp": 10
+        },
+        {
+          "name": "매지컬플레임",
+          "type": "불꽃",
+          "category": "특수",
+          "power": 75,
+          "acc": 100,
+          "desc": "타오르는 마법 화염으로 공격하는 레귤레이션 M-D 재습득 기술.",
+          "pp": 10,
+          "max_pp": 10
+        },
+        {
+          "name": "10만볼트",
+          "type": "전기",
+          "category": "특수",
+          "power": 90,
+          "acc": 100,
+          "desc": "강렬한 전격을 쏘아 약점을 폭넓게 견제한다.",
+          "pp": 15,
+          "max_pp": 15
+        }
+      ],
+      "sprite_front": "pokemon/381.png",
+      "sprite_back": "pokemon/381_back.png"
     },
     {
       "id": 389,
@@ -5423,7 +6059,7 @@
           "type": "바위",
           "category": "물리",
           "power": 75,
-          "acc": 90,
+          "acc": 95,
           "desc": "거대한 바위들을 연달아 떨어뜨려 공격한다.",
           "pp": 10,
           "max_pp": 10
@@ -5484,7 +6120,7 @@
           "type": "바위",
           "category": "물리",
           "power": 75,
-          "acc": 90,
+          "acc": 95,
           "desc": "거대한 바위들을 연달아 떨어뜨려 공격한다.",
           "pp": 10,
           "max_pp": 10
@@ -6303,6 +6939,69 @@
       "sprite_back": "pokemon/473_back.png"
     },
     {
+      "id": 474,
+      "code": "0474-000",
+      "name": "폴리곤Z",
+      "types": [
+        "노말"
+      ],
+      "stats": {
+        "hp": 85,
+        "atk": 80,
+        "def": 70,
+        "spa": 135,
+        "spd": 75,
+        "spe": 90
+      },
+      "abilities": [
+        "adaptability"
+      ],
+      "moves": [
+        {
+          "name": "트라이어택",
+          "type": "노말",
+          "category": "특수",
+          "power": 80,
+          "acc": 100,
+          "desc": "불꽃·얼음·전기의 3중 광선을 동시에 발사한다.",
+          "pp": 10,
+          "max_pp": 10
+        },
+        {
+          "name": "파괴광선",
+          "type": "노말",
+          "category": "특수",
+          "power": 150,
+          "acc": 90,
+          "desc": "적응력 보정을 받는 압도적 출력의 초고화력 광선.",
+          "pp": 5,
+          "max_pp": 5
+        },
+        {
+          "name": "냉동빔",
+          "type": "얼음",
+          "category": "특수",
+          "power": 90,
+          "acc": 100,
+          "desc": "냉기 빔으로 드래곤과 땅 타입을 정밀 타격한다.",
+          "pp": 10,
+          "max_pp": 10
+        },
+        {
+          "name": "볼트체인지",
+          "type": "전기",
+          "category": "특수",
+          "power": 70,
+          "acc": 100,
+          "desc": "레귤레이션 M-D에서 새로 습득한 전격 견제기.",
+          "pp": 20,
+          "max_pp": 20
+        }
+      ],
+      "sprite_front": "pokemon/474.png",
+      "sprite_back": "pokemon/474_back.png"
+    },
+    {
       "id": 475,
       "code": "0475-000",
       "name": "엘레이드",
@@ -6789,6 +7488,133 @@
       ],
       "sprite_front": "pokemon/form_479_mow.png",
       "sprite_back": "pokemon/form_479_mow_back.png"
+    },
+    {
+      "id": 485,
+      "code": "0485-000",
+      "name": "히드런",
+      "types": [
+        "불꽃",
+        "강철"
+      ],
+      "stats": {
+        "hp": 91,
+        "atk": 90,
+        "def": 106,
+        "spa": 130,
+        "spd": 106,
+        "spe": 77
+      },
+      "abilities": [
+        "flash-fire"
+      ],
+      "moves": [
+        {
+          "name": "화염방사",
+          "type": "불꽃",
+          "category": "특수",
+          "power": 90,
+          "acc": 100,
+          "desc": "용암처럼 끓어오르는 고열 화염을 뿜어 공격한다.",
+          "pp": 15,
+          "max_pp": 15
+        },
+        {
+          "name": "러스터캐논",
+          "type": "강철",
+          "category": "특수",
+          "power": 80,
+          "acc": 100,
+          "desc": "강철 몸체에 모은 빛을 한 점으로 발사해 특방 하락을 노린다.",
+          "pp": 10,
+          "max_pp": 10
+        },
+        {
+          "name": "대지의힘",
+          "type": "땅",
+          "category": "특수",
+          "power": 90,
+          "acc": 100,
+          "desc": "발밑 대지에서 마그마 에너지를 폭발시켜 공격한다.",
+          "pp": 10,
+          "max_pp": 10
+        },
+        {
+          "name": "스텔스록",
+          "type": "바위",
+          "category": "변화",
+          "power": 0,
+          "acc": 100,
+          "desc": "상대 필드에 날카로운 바위를 깔아 교체를 압박한다.",
+          "pp": 20,
+          "max_pp": 20
+        }
+      ],
+      "sprite_front": "pokemon/485.png",
+      "sprite_back": "pokemon/485_back.png"
+    },
+    {
+      "id": 486,
+      "code": "0486-000",
+      "name": "레지기가스",
+      "types": [
+        "노말"
+      ],
+      "stats": {
+        "hp": 110,
+        "atk": 160,
+        "def": 110,
+        "spa": 80,
+        "spd": 110,
+        "spe": 100
+      },
+      "abilities": [
+        "slow-start"
+      ],
+      "moves": [
+        {
+          "name": "누르기",
+          "type": "노말",
+          "category": "물리",
+          "power": 85,
+          "acc": 100,
+          "desc": "대륙을 움직이던 거구로 상대를 짓눌러 공격한다.",
+          "pp": 15,
+          "max_pp": 15
+        },
+        {
+          "name": "탁쳐서떨구기",
+          "type": "악",
+          "category": "물리",
+          "power": 65,
+          "acc": 100,
+          "desc": "거대한 팔을 휘둘러 상대를 강하게 후려친다.",
+          "pp": 20,
+          "max_pp": 20
+        },
+        {
+          "name": "지진",
+          "type": "땅",
+          "category": "물리",
+          "power": 100,
+          "acc": 100,
+          "desc": "대지를 통째로 울리는 지진으로 공격한다.",
+          "pp": 10,
+          "max_pp": 10
+        },
+        {
+          "name": "방어",
+          "type": "노말",
+          "category": "변화",
+          "power": 0,
+          "acc": 100,
+          "desc": "상대의 공격을 완벽히 막아내며 슬로스타트 해제를 기다린다.",
+          "pp": 10,
+          "max_pp": 10
+        }
+      ],
+      "sprite_front": "pokemon/486.png",
+      "sprite_back": "pokemon/486_back.png"
     },
     {
       "id": 497,
@@ -8358,7 +9184,10 @@
         }
       ],
       "sprite_front": "pokemon/609.png",
-      "sprite_back": "pokemon/609_back.png"
+      "sprite_back": "pokemon/609_back.png",
+      "abilities": [
+        "flash-fire"
+      ]
     },
     {
       "id": 614,
@@ -8419,6 +9248,69 @@
       ],
       "sprite_front": "pokemon/614.png",
       "sprite_back": "pokemon/614_back.png"
+    },
+    {
+      "id": 615,
+      "code": "0615-000",
+      "name": "프리지오",
+      "types": [
+        "얼음"
+      ],
+      "stats": {
+        "hp": 80,
+        "atk": 50,
+        "def": 50,
+        "spa": 95,
+        "spd": 135,
+        "spe": 105
+      },
+      "abilities": [
+        "levitate"
+      ],
+      "moves": [
+        {
+          "name": "프리즈드라이",
+          "type": "얼음",
+          "category": "특수",
+          "power": 70,
+          "acc": 100,
+          "desc": "급속 냉각시켜 공격한다. 물 타입에게도 효과가 굉장하다.",
+          "pp": 20,
+          "max_pp": 20
+        },
+        {
+          "name": "얼음숨결",
+          "type": "얼음",
+          "category": "특수",
+          "power": 60,
+          "acc": 100,
+          "desc": "Ver. 1.3.0 상향으로 명중률 100%가 된 냉기 숨결.",
+          "pp": 10,
+          "max_pp": 10
+        },
+        {
+          "name": "러스터캐논",
+          "type": "강철",
+          "category": "특수",
+          "power": 80,
+          "acc": 100,
+          "desc": "얼음 결정에 반사된 빛의 포격을 날린다.",
+          "pp": 10,
+          "max_pp": 10
+        },
+        {
+          "name": "방어",
+          "type": "노말",
+          "category": "변화",
+          "power": 0,
+          "acc": 100,
+          "desc": "얼음 장벽으로 상대의 공격을 막아낸다.",
+          "pp": 10,
+          "max_pp": 10
+        }
+      ],
+      "sprite_front": "pokemon/615.png",
+      "sprite_back": "pokemon/615_back.png"
     },
     {
       "id": 618,
@@ -8726,6 +9618,198 @@
       "sprite_back": "pokemon/637_back.png"
     },
     {
+      "id": 638,
+      "code": "0638-000",
+      "name": "코바르온",
+      "types": [
+        "강철",
+        "격투"
+      ],
+      "stats": {
+        "hp": 91,
+        "atk": 90,
+        "def": 129,
+        "spa": 90,
+        "spd": 72,
+        "spe": 108
+      },
+      "abilities": [
+        "justified"
+      ],
+      "moves": [
+        {
+          "name": "인파이트",
+          "type": "격투",
+          "category": "물리",
+          "power": 120,
+          "acc": 100,
+          "desc": "강철의 심장으로 돌격해 빈틈없는 연타를 날린다.",
+          "pp": 5,
+          "max_pp": 5
+        },
+        {
+          "name": "아이언헤드",
+          "type": "강철",
+          "category": "물리",
+          "power": 80,
+          "acc": 100,
+          "desc": "단단한 뿔과 머리로 돌진하며 풀죽음을 노린다.",
+          "pp": 15,
+          "max_pp": 15
+        },
+        {
+          "name": "바디프레스",
+          "type": "격투",
+          "category": "물리",
+          "power": 80,
+          "acc": 100,
+          "desc": "129의 높은 방어 종족값을 살려 강하게 밀어붙인다.",
+          "pp": 10,
+          "max_pp": 10
+        },
+        {
+          "name": "칼춤",
+          "type": "노말",
+          "category": "변화",
+          "power": 0,
+          "acc": 100,
+          "desc": "전의를 불태워 공격력을 2랭크 크게 상승시킨다.",
+          "pp": 20,
+          "max_pp": 20
+        }
+      ],
+      "sprite_front": "pokemon/638.png",
+      "sprite_back": "pokemon/638_back.png"
+    },
+    {
+      "id": 639,
+      "code": "0639-000",
+      "name": "테라키온",
+      "types": [
+        "바위",
+        "격투"
+      ],
+      "stats": {
+        "hp": 91,
+        "atk": 129,
+        "def": 90,
+        "spa": 72,
+        "spd": 90,
+        "spe": 108
+      },
+      "abilities": [
+        "justified"
+      ],
+      "moves": [
+        {
+          "name": "인파이트",
+          "type": "격투",
+          "category": "물리",
+          "power": 120,
+          "acc": 100,
+          "desc": "거대한 성벽조차 일격에 무너뜨리는 격투 필살기.",
+          "pp": 5,
+          "max_pp": 5
+        },
+        {
+          "name": "스톤샤워",
+          "type": "바위",
+          "category": "물리",
+          "power": 75,
+          "acc": 95,
+          "desc": "명중 95%로 상향된 바위 낙하 공격. 20% 확률로 풀죽인다.",
+          "pp": 10,
+          "max_pp": 10
+        },
+        {
+          "name": "지진",
+          "type": "땅",
+          "category": "물리",
+          "power": 100,
+          "acc": 100,
+          "desc": "대지를 박차 충격파로 상대를 제압한다.",
+          "pp": 10,
+          "max_pp": 10
+        },
+        {
+          "name": "칼춤",
+          "type": "노말",
+          "category": "변화",
+          "power": 0,
+          "acc": 100,
+          "desc": "맹렬한 기세로 공격력을 2랭크 크게 끌어올린다.",
+          "pp": 20,
+          "max_pp": 20
+        }
+      ],
+      "sprite_front": "pokemon/639.png",
+      "sprite_back": "pokemon/639_back.png"
+    },
+    {
+      "id": 640,
+      "code": "0640-000",
+      "name": "비리디온",
+      "types": [
+        "풀",
+        "격투"
+      ],
+      "stats": {
+        "hp": 91,
+        "atk": 90,
+        "def": 72,
+        "spa": 90,
+        "spd": 129,
+        "spe": 108
+      },
+      "abilities": [
+        "justified"
+      ],
+      "moves": [
+        {
+          "name": "성스러운칼",
+          "type": "격투",
+          "category": "물리",
+          "power": 90,
+          "acc": 100,
+          "desc": "예리한 뿔의 검기로 단숨에 베어 가른다.",
+          "pp": 15,
+          "max_pp": 15
+        },
+        {
+          "name": "리프블레이드",
+          "type": "풀",
+          "category": "물리",
+          "power": 90,
+          "acc": 100,
+          "desc": "칼날 같은 잎으로 베어 공격한다. 급소에 맞기 쉽다.",
+          "pp": 15,
+          "max_pp": 15
+        },
+        {
+          "name": "스톤에지",
+          "type": "바위",
+          "category": "물리",
+          "power": 100,
+          "acc": 80,
+          "desc": "비행과 불꽃 타입 약점을 찌르는 날카로운 암석 일격.",
+          "pp": 5,
+          "max_pp": 5
+        },
+        {
+          "name": "칼춤",
+          "type": "노말",
+          "category": "변화",
+          "power": 0,
+          "acc": 100,
+          "desc": "재빠른 검무로 공격력을 2랭크 크게 올린다.",
+          "pp": 20,
+          "max_pp": 20
+        }
+      ],
+      "sprite_front": "pokemon/640.png",
+      "sprite_back": "pokemon/640_back.png"
+    },
+    {
       "id": 652,
       "code": "0652-000",
       "name": "브리가론",
@@ -8906,7 +9990,74 @@
         }
       ],
       "sprite_front": "pokemon/658.png",
-      "sprite_back": "pokemon/658_back.png"
+      "sprite_back": "pokemon/658_back.png",
+      "abilities": [
+        "protean"
+      ]
+    },
+    {
+      "id": 658,
+      "code": "0658-001",
+      "name": "개굴닌자 (유대변화)",
+      "types": [
+        "물",
+        "악"
+      ],
+      "stats": {
+        "hp": 72,
+        "atk": 95,
+        "def": 67,
+        "spa": 103,
+        "spd": 71,
+        "spe": 122
+      },
+      "abilities": [
+        "battle-bond"
+      ],
+      "moves": [
+        {
+          "name": "하이드로펌프",
+          "type": "물",
+          "category": "특수",
+          "power": 110,
+          "acc": 80,
+          "desc": "초고압의 물줄기를 맹렬하게 분사하여 공격한다.",
+          "pp": 5,
+          "max_pp": 5
+        },
+        {
+          "name": "악의파동",
+          "type": "악",
+          "category": "특수",
+          "power": 80,
+          "acc": 100,
+          "desc": "사악한 파동을 방출하여 공격하며 20% 확률로 풀죽인다.",
+          "pp": 15,
+          "max_pp": 15
+        },
+        {
+          "name": "냉동빔",
+          "type": "얼음",
+          "category": "특수",
+          "power": 90,
+          "acc": 100,
+          "desc": "차가운 냉기 광선으로 드래곤과 풀 타입을 견제한다.",
+          "pp": 10,
+          "max_pp": 10
+        },
+        {
+          "name": "물수리검",
+          "type": "물",
+          "category": "특수",
+          "power": 60,
+          "acc": 100,
+          "desc": "점액으로 만든 수리검을 재빠르게 날리는 선공기.",
+          "pp": 20,
+          "max_pp": 20
+        }
+      ],
+      "sprite_front": "pokemon/form_658_bond.png",
+      "sprite_back": "pokemon/form_658_bond_back.png"
     },
     {
       "id": 660,
@@ -10090,7 +11241,7 @@
           "type": "바위",
           "category": "물리",
           "power": 75,
-          "acc": 90,
+          "acc": 95,
           "desc": "거대한 바위들을 연달아 떨어뜨려 공격한다.",
           "pp": 10,
           "max_pp": 10
@@ -10151,7 +11302,7 @@
           "type": "바위",
           "category": "물리",
           "power": 75,
-          "acc": 90,
+          "acc": 95,
           "desc": "거대한 바위들을 연달아 떨어뜨려 공격한다.",
           "pp": 10,
           "max_pp": 10
@@ -11428,7 +12579,7 @@
           "type": "바위",
           "category": "물리",
           "power": 75,
-          "acc": 90,
+          "acc": 95,
           "desc": "거대한 바위들을 연달아 떨어뜨려 공격한다.",
           "pp": 10,
           "max_pp": 10
@@ -11488,7 +12639,7 @@
           "type": "바위",
           "category": "물리",
           "power": 75,
-          "acc": 90,
+          "acc": 95,
           "desc": "거대한 바위들을 연달아 떨어뜨려 공격한다.",
           "pp": 10,
           "max_pp": 10
@@ -11548,7 +12699,7 @@
           "type": "바위",
           "category": "물리",
           "power": 75,
-          "acc": 90,
+          "acc": 95,
           "desc": "거대한 바위들을 연달아 떨어뜨려 공격한다.",
           "pp": 10,
           "max_pp": 10
@@ -13637,6 +14788,132 @@
       "sprite_back": "pokemon/887_back.png"
     },
     {
+      "id": 894,
+      "code": "0894-000",
+      "name": "레지에레키",
+      "types": [
+        "전기"
+      ],
+      "stats": {
+        "hp": 80,
+        "atk": 100,
+        "def": 50,
+        "spa": 100,
+        "spd": 50,
+        "spe": 200
+      },
+      "abilities": [
+        "transistor"
+      ],
+      "moves": [
+        {
+          "name": "10만볼트",
+          "type": "전기",
+          "category": "특수",
+          "power": 90,
+          "acc": 100,
+          "desc": "특성 트랜지스터로 강화된 초고속 전격을 날린다.",
+          "pp": 15,
+          "max_pp": 15
+        },
+        {
+          "name": "볼트체인지",
+          "type": "전기",
+          "category": "특수",
+          "power": 70,
+          "acc": 100,
+          "desc": "전격으로 기습 타격을 가하는 고속 전기 기술.",
+          "pp": 20,
+          "max_pp": 20
+        },
+        {
+          "name": "신속",
+          "type": "노말",
+          "category": "물리",
+          "power": 80,
+          "acc": 100,
+          "desc": "눈으로 쫓을 수 없는 절대 속도로 선제 타격한다.",
+          "pp": 5,
+          "max_pp": 5
+        },
+        {
+          "name": "방어",
+          "type": "노말",
+          "category": "변화",
+          "power": 0,
+          "acc": 100,
+          "desc": "전격 방벽을 둘러 상대의 공격을 막아낸다.",
+          "pp": 10,
+          "max_pp": 10
+        }
+      ],
+      "sprite_front": "pokemon/894.png",
+      "sprite_back": "pokemon/894_back.png"
+    },
+    {
+      "id": 895,
+      "code": "0895-000",
+      "name": "레지드래고",
+      "types": [
+        "드래곤"
+      ],
+      "stats": {
+        "hp": 200,
+        "atk": 100,
+        "def": 50,
+        "spa": 100,
+        "spd": 50,
+        "spe": 80
+      },
+      "abilities": [
+        "dragons-maw"
+      ],
+      "moves": [
+        {
+          "name": "용성군",
+          "type": "드래곤",
+          "category": "특수",
+          "power": 130,
+          "acc": 90,
+          "desc": "특성 용의턱(1.5배)으로 극대화된 파괴력의 운석 폭격.",
+          "pp": 5,
+          "max_pp": 5
+        },
+        {
+          "name": "용의파동",
+          "type": "드래곤",
+          "category": "특수",
+          "power": 85,
+          "acc": 100,
+          "desc": "용의 에너지 결정을 응축해 안정적인 파동을 쏜다.",
+          "pp": 10,
+          "max_pp": 10
+        },
+        {
+          "name": "대지의힘",
+          "type": "땅",
+          "category": "특수",
+          "power": 90,
+          "acc": 100,
+          "desc": "드래곤 반감인 강철 타입을 타파하는 대지 폭발.",
+          "pp": 10,
+          "max_pp": 10
+        },
+        {
+          "name": "방어",
+          "type": "노말",
+          "category": "변화",
+          "power": 0,
+          "acc": 100,
+          "desc": "용의 턱 팔로 몸을 감싸 상대의 공격을 막는다.",
+          "pp": 10,
+          "max_pp": 10
+        }
+      ],
+      "sprite_front": "pokemon/895.png",
+      "sprite_back": "pokemon/895_back.png"
+    },
+    {
       "id": 899,
       "code": "0899-000",
       "name": "신비록",
@@ -14459,7 +15736,7 @@
           "type": "바위",
           "category": "물리",
           "power": 75,
-          "acc": 90,
+          "acc": 95,
           "desc": "거대한 바위들을 연달아 떨어뜨려 공격한다.",
           "pp": 10,
           "max_pp": 10
@@ -14729,6 +16006,70 @@
       ],
       "sprite_front": "pokemon/943.png",
       "sprite_back": "pokemon/943_back.png"
+    },
+    {
+      "id": 945,
+      "code": "0945-000",
+      "name": "태깅구르",
+      "types": [
+        "독",
+        "노말"
+      ],
+      "stats": {
+        "hp": 63,
+        "atk": 95,
+        "def": 65,
+        "spa": 80,
+        "spd": 72,
+        "spe": 110
+      },
+      "abilities": [
+        "prankster"
+      ],
+      "moves": [
+        {
+          "name": "더스트슈트",
+          "type": "독",
+          "category": "물리",
+          "power": 120,
+          "acc": 80,
+          "desc": "독성 물감을 한꺼번에 퍼부어 큰 피해를 준다.",
+          "pp": 5,
+          "max_pp": 5
+        },
+        {
+          "name": "탁쳐서떨구기",
+          "type": "악",
+          "category": "물리",
+          "power": 65,
+          "acc": 100,
+          "desc": "재빠른 손놀림으로 상대의 허를 찔러 공격한다.",
+          "pp": 20,
+          "max_pp": 20
+        },
+        {
+          "name": "맹독",
+          "type": "독",
+          "category": "변화",
+          "power": 0,
+          "acc": 90,
+          "desc": "짓궂은마음 선공으로 상대를 치명적인 맹독에 빠뜨린다.",
+          "pp": 10,
+          "max_pp": 10
+        },
+        {
+          "name": "도깨비불",
+          "type": "불꽃",
+          "category": "변화",
+          "power": 0,
+          "acc": 85,
+          "desc": "기괴한 불씨로 상대를 화상 상태로 만들어 물리 화력을 꺾는다.",
+          "pp": 15,
+          "max_pp": 15
+        }
+      ],
+      "sprite_front": "pokemon/945.png",
+      "sprite_back": "pokemon/945_back.png"
     },
     {
       "id": 952,
@@ -15064,7 +16405,7 @@
           "type": "바위",
           "category": "물리",
           "power": 75,
-          "acc": 90,
+          "acc": 95,
           "desc": "거대한 바위들을 연달아 떨어뜨려 공격한다.",
           "pp": 10,
           "max_pp": 10
@@ -15152,6 +16493,325 @@
       ],
       "sprite_front": "pokemon/972.png",
       "sprite_back": "pokemon/972_back.png"
+    },
+    {
+      "id": 973,
+      "code": "0973-000",
+      "name": "꼬이밍고",
+      "types": [
+        "비행",
+        "격투"
+      ],
+      "stats": {
+        "hp": 82,
+        "atk": 115,
+        "def": 74,
+        "spa": 75,
+        "spd": 64,
+        "spe": 90
+      },
+      "abilities": [
+        "scrappy"
+      ],
+      "moves": [
+        {
+          "name": "인파이트",
+          "type": "격투",
+          "category": "물리",
+          "power": 120,
+          "acc": 100,
+          "desc": "특성 배짱으로 고스트 타입에게도 적중하는 강력한 격투기.",
+          "pp": 5,
+          "max_pp": 5
+        },
+        {
+          "name": "브레이브버드",
+          "type": "비행",
+          "category": "물리",
+          "power": 120,
+          "acc": 100,
+          "desc": "날개를 접고 급강하 돌격한다. 반동 피해를 입는다.",
+          "pp": 15,
+          "max_pp": 15
+        },
+        {
+          "name": "유턴",
+          "type": "벌레",
+          "category": "물리",
+          "power": 70,
+          "acc": 100,
+          "desc": "날렵하게 일격을 가해 견제한다.",
+          "pp": 20,
+          "max_pp": 20
+        },
+        {
+          "name": "칼춤",
+          "type": "노말",
+          "category": "변화",
+          "power": 0,
+          "acc": 100,
+          "desc": "격렬한 스텝으로 공격력을 2랭크 크게 올린다.",
+          "pp": 20,
+          "max_pp": 20
+        }
+      ],
+      "sprite_front": "pokemon/973.png",
+      "sprite_back": "pokemon/973_back.png"
+    },
+    {
+      "id": 977,
+      "code": "0977-000",
+      "name": "어써러셔",
+      "types": [
+        "물"
+      ],
+      "stats": {
+        "hp": 150,
+        "atk": 100,
+        "def": 115,
+        "spa": 65,
+        "spd": 65,
+        "spe": 35
+      },
+      "abilities": [
+        "unaware"
+      ],
+      "moves": [
+        {
+          "name": "웨이브태클",
+          "type": "물",
+          "category": "물리",
+          "power": 120,
+          "acc": 100,
+          "desc": "거대한 물살을 두르고 몸통으로 부딪친다. 반동 피해를 입는다.",
+          "pp": 10,
+          "max_pp": 10
+        },
+        {
+          "name": "아쿠아브레이크",
+          "type": "물",
+          "category": "물리",
+          "power": 85,
+          "acc": 100,
+          "desc": "거센 수압을 실어 안정적으로 상대를 내리친다.",
+          "pp": 10,
+          "max_pp": 10
+        },
+        {
+          "name": "지진",
+          "type": "땅",
+          "category": "물리",
+          "power": 100,
+          "acc": 100,
+          "desc": "압도적 체중으로 바닥을 울려 공격한다.",
+          "pp": 10,
+          "max_pp": 10
+        },
+        {
+          "name": "바디프레스",
+          "type": "격투",
+          "category": "물리",
+          "power": 80,
+          "acc": 100,
+          "desc": "두터운 방어력을 그대로 타격 위력으로 바꿔 짓누른다.",
+          "pp": 10,
+          "max_pp": 10
+        }
+      ],
+      "sprite_front": "pokemon/977.png",
+      "sprite_back": "pokemon/977_back.png"
+    },
+    {
+      "id": 978,
+      "code": "0978-000",
+      "name": "싸리용 (젖힌 모습)",
+      "types": [
+        "드래곤",
+        "물"
+      ],
+      "stats": {
+        "hp": 68,
+        "atk": 50,
+        "def": 60,
+        "spa": 120,
+        "spd": 95,
+        "spe": 82
+      },
+      "abilities": [
+        "storm-drain"
+      ],
+      "moves": [
+        {
+          "name": "용성군",
+          "type": "드래곤",
+          "category": "특수",
+          "power": 130,
+          "acc": 90,
+          "desc": "하늘에서 거대한 운석을 떨어뜨린다. 사용 후 특수공격이 크게 떨어진다.",
+          "pp": 5,
+          "max_pp": 5
+        },
+        {
+          "name": "탁류",
+          "type": "물",
+          "category": "특수",
+          "power": 90,
+          "acc": 85,
+          "desc": "탁한 흙탕물 파도로 상대를 덮쳐 공격한다.",
+          "pp": 10,
+          "max_pp": 10
+        },
+        {
+          "name": "용의파동",
+          "type": "드래곤",
+          "category": "특수",
+          "power": 85,
+          "acc": 100,
+          "desc": "입에서 강력한 용의 충격파를 발사해 공격한다.",
+          "pp": 10,
+          "max_pp": 10
+        },
+        {
+          "name": "트리플악셀",
+          "type": "얼음",
+          "category": "물리",
+          "power": 60,
+          "acc": 90,
+          "desc": "연속 회전 킥으로 얼음 타격을 가하는 레귤레이션 M-D 신규 습득기.",
+          "pp": 10,
+          "max_pp": 10
+        }
+      ],
+      "sprite_front": "pokemon/978.png",
+      "sprite_back": "pokemon/978_back.png"
+    },
+    {
+      "id": 978,
+      "code": "0978-001",
+      "name": "싸리용 (늘어진 모습)",
+      "types": [
+        "드래곤",
+        "물"
+      ],
+      "stats": {
+        "hp": 68,
+        "atk": 50,
+        "def": 60,
+        "spa": 120,
+        "spd": 95,
+        "spe": 82
+      },
+      "abilities": [
+        "storm-drain"
+      ],
+      "moves": [
+        {
+          "name": "용성군",
+          "type": "드래곤",
+          "category": "특수",
+          "power": 130,
+          "acc": 90,
+          "desc": "하늘에서 거대한 운석을 떨어뜨린다. 사용 후 특수공격이 크게 떨어진다.",
+          "pp": 5,
+          "max_pp": 5
+        },
+        {
+          "name": "탁류",
+          "type": "물",
+          "category": "특수",
+          "power": 90,
+          "acc": 85,
+          "desc": "탁한 흙탕물 파도로 상대를 덮쳐 공격한다.",
+          "pp": 10,
+          "max_pp": 10
+        },
+        {
+          "name": "용의파동",
+          "type": "드래곤",
+          "category": "특수",
+          "power": 85,
+          "acc": 100,
+          "desc": "입에서 강력한 용의 충격파를 발사해 공격한다.",
+          "pp": 10,
+          "max_pp": 10
+        },
+        {
+          "name": "트리플악셀",
+          "type": "얼음",
+          "category": "물리",
+          "power": 60,
+          "acc": 90,
+          "desc": "연속 회전 킥으로 얼음 타격을 가하는 레귤레이션 M-D 신규 습득기.",
+          "pp": 10,
+          "max_pp": 10
+        }
+      ],
+      "sprite_front": "pokemon/form_978_droopy.png",
+      "sprite_back": "pokemon/form_978_droopy_back.png"
+    },
+    {
+      "id": 978,
+      "code": "0978-002",
+      "name": "싸리용 (뻗은 모습)",
+      "types": [
+        "드래곤",
+        "물"
+      ],
+      "stats": {
+        "hp": 68,
+        "atk": 50,
+        "def": 60,
+        "spa": 120,
+        "spd": 95,
+        "spe": 82
+      },
+      "abilities": [
+        "storm-drain"
+      ],
+      "moves": [
+        {
+          "name": "용성군",
+          "type": "드래곤",
+          "category": "특수",
+          "power": 130,
+          "acc": 90,
+          "desc": "하늘에서 거대한 운석을 떨어뜨린다. 사용 후 특수공격이 크게 떨어진다.",
+          "pp": 5,
+          "max_pp": 5
+        },
+        {
+          "name": "탁류",
+          "type": "물",
+          "category": "특수",
+          "power": 90,
+          "acc": 85,
+          "desc": "탁한 흙탕물 파도로 상대를 덮쳐 공격한다.",
+          "pp": 10,
+          "max_pp": 10
+        },
+        {
+          "name": "용의파동",
+          "type": "드래곤",
+          "category": "특수",
+          "power": 85,
+          "acc": 100,
+          "desc": "입에서 강력한 용의 충격파를 발사해 공격한다.",
+          "pp": 10,
+          "max_pp": 10
+        },
+        {
+          "name": "트리플악셀",
+          "type": "얼음",
+          "category": "물리",
+          "power": 60,
+          "acc": 90,
+          "desc": "연속 회전 킥으로 얼음 타격을 가하는 레귤레이션 M-D 신규 습득기.",
+          "pp": 10,
+          "max_pp": 10
+        }
+      ],
+      "sprite_front": "pokemon/form_978_stretchy.png",
+      "sprite_back": "pokemon/form_978_stretchy_back.png"
     },
     {
       "id": 979,
@@ -15581,7 +17241,10 @@
         }
       ],
       "sprite_front": "pokemon/1018.png",
-      "sprite_back": "pokemon/1018_back.png"
+      "sprite_back": "pokemon/1018_back.png",
+      "abilities": [
+        "stalwart"
+      ]
     },
     {
       "id": 1019,
@@ -17827,6 +19490,116 @@
       "emoji": "💎",
       "desc": "페어리타입 기술을 사용할 때 1회에 한해 위력이 1.3배 상승하고 소모된다.",
       "sprite": "https://pkmnchamps.github.io/images/items/fairy-gem.png"
+    },
+    {
+      "id": "heatranite",
+      "slug": "heatranite",
+      "name": "히드런나이트",
+      "nameEn": "Heatranite",
+      "category": "mega-stones",
+      "categoryKo": "메가돌",
+      "emoji": "💎",
+      "desc": "히드런에게 지니게 하면 배틀할 때 메가히드런으로 메가진화할 수 있는 메가스톤.",
+      "sprite": "items/heatranite.png"
+    },
+    {
+      "id": "tatsugirinite",
+      "slug": "tatsugirinite",
+      "name": "싸리용나이트",
+      "nameEn": "Tatsugirinite",
+      "category": "mega-stones",
+      "categoryKo": "메가돌",
+      "emoji": "💎",
+      "desc": "싸리용에게 지니게 하면 배틀할 때 메가싸리용으로 메가진화할 수 있는 메가스톤.",
+      "sprite": "items/tatsugirinite.png"
+    },
+    {
+      "id": "choice_band",
+      "slug": "choice-band",
+      "name": "구애머리띠",
+      "nameEn": "Choice Band",
+      "category": "choice",
+      "categoryKo": "구애",
+      "emoji": "🎀",
+      "desc": "물리 공격력이 1.5배가 되지만 처음 선택한 기술만 사용할 수 있다.",
+      "sprite": "items/choice-band.png"
+    },
+    {
+      "id": "choice_specs",
+      "slug": "choice-specs",
+      "name": "구애안경",
+      "nameEn": "Choice Specs",
+      "category": "choice",
+      "categoryKo": "구애",
+      "emoji": "👓",
+      "desc": "특수공격이 1.5배가 되지만 처음 선택한 기술만 사용할 수 있다.",
+      "sprite": "items/choice-specs.png"
+    },
+    {
+      "id": "assault_vest",
+      "slug": "assault-vest",
+      "name": "돌격조끼",
+      "nameEn": "Assault Vest",
+      "category": "held-items",
+      "categoryKo": "전투도구",
+      "emoji": "🦺",
+      "desc": "특수방어가 1.5배가 되지만 변화 기술을 사용할 수 없게 된다.",
+      "sprite": "items/assault-vest.png"
+    },
+    {
+      "id": "weakness_policy",
+      "slug": "weakness-policy",
+      "name": "약점보험",
+      "nameEn": "Weakness Policy",
+      "category": "held-items",
+      "categoryKo": "전투도구",
+      "emoji": "📜",
+      "desc": "효과가 굉장한 기술을 받으면 1회 한정 공격과 특수공격이 2랭크씩 크게 상승한다.",
+      "sprite": "items/weakness-policy.png"
+    },
+    {
+      "id": "flame_orb",
+      "slug": "flame-orb",
+      "name": "화염구슬",
+      "nameEn": "Flame Orb",
+      "category": "status-orbs",
+      "categoryKo": "전투도구",
+      "emoji": "🔥",
+      "desc": "지니게 하면 턴 종료 시 스스로 화상 상태가 된다.",
+      "sprite": "items/flame-orb.png"
+    },
+    {
+      "id": "toxic_orb",
+      "slug": "toxic-orb",
+      "name": "맹독구슬",
+      "nameEn": "Toxic Orb",
+      "category": "status-orbs",
+      "categoryKo": "전투도구",
+      "emoji": "☠️",
+      "desc": "지니게 하면 턴 종료 시 스스로 맹독 상태가 된다.",
+      "sprite": "items/toxic-orb.png"
+    },
+    {
+      "id": "adrenaline_orb",
+      "slug": "adrenaline-orb",
+      "name": "주눅구슬",
+      "nameEn": "Adrenaline Orb",
+      "category": "held-items",
+      "categoryKo": "전투도구",
+      "emoji": "🔮",
+      "desc": "상대의 위협 특성을 받으면 1회 한정 스피드가 1랭크 상승한다.",
+      "sprite": "items/adrenaline-orb.png"
+    },
+    {
+      "id": "mirror_herb",
+      "slug": "mirror-herb",
+      "name": "흉내허브",
+      "nameEn": "Mirror Herb",
+      "category": "held-items",
+      "categoryKo": "전투도구",
+      "emoji": "🌿",
+      "desc": "상대가 능력치를 올렸을 때 1회 한정 같은 능력치 상승을 복사한다.",
+      "sprite": "items/mirror-herb.png"
     }
   ],
   "mega_evolutions": [
@@ -17860,7 +19633,7 @@
         "thick-fat"
       ],
       "frontSprite": "https://pkmnchamps.github.io/images/sprites/forms/venusaur-mega.png",
-      "backSprite": "/pokemon/mega_back_venusaur-mega.png",
+      "backSprite": "pokemon/mega_back_venusaur-mega.png",
       "requiredStoneId": "venusaurite"
     },
     {
@@ -17893,7 +19666,7 @@
         "tough-claws"
       ],
       "frontSprite": "https://pkmnchamps.github.io/images/sprites/forms/charizard-mega-x.png",
-      "backSprite": "/pokemon/mega_back_charizard-mega-x.png",
+      "backSprite": "pokemon/mega_back_charizard-mega-x.png",
       "requiredStoneId": "charizardite-x"
     },
     {
@@ -17926,7 +19699,7 @@
         "drought"
       ],
       "frontSprite": "https://pkmnchamps.github.io/images/sprites/forms/charizard-mega-y.png",
-      "backSprite": "/pokemon/mega_back_charizard-mega-y.png",
+      "backSprite": "pokemon/mega_back_charizard-mega-y.png",
       "requiredStoneId": "charizardite-y"
     },
     {
@@ -17958,7 +19731,7 @@
         "mega-launcher"
       ],
       "frontSprite": "https://pkmnchamps.github.io/images/sprites/forms/blastoise-mega.png",
-      "backSprite": "/pokemon/mega_back_blastoise-mega.png",
+      "backSprite": "pokemon/mega_back_blastoise-mega.png",
       "requiredStoneId": "blastoisinite"
     },
     {
@@ -17991,7 +19764,7 @@
         "adaptability"
       ],
       "frontSprite": "https://pkmnchamps.github.io/images/sprites/forms/beedrill-mega.png",
-      "backSprite": "/pokemon/mega_back_beedrill-mega.png",
+      "backSprite": "pokemon/mega_back_beedrill-mega.png",
       "requiredStoneId": "beedrillite"
     },
     {
@@ -18024,7 +19797,7 @@
         "no-guard"
       ],
       "frontSprite": "https://pkmnchamps.github.io/images/sprites/forms/pidgeot-mega.png",
-      "backSprite": "/pokemon/mega_back_pidgeot-mega.png",
+      "backSprite": "pokemon/mega_back_pidgeot-mega.png",
       "requiredStoneId": "pidgeotite"
     },
     {
@@ -18121,7 +19894,7 @@
         "magic-bounce"
       ],
       "frontSprite": "https://pkmnchamps.github.io/images/sprites/forms/clefable-mega.png",
-      "backSprite": "/pokemon/mega_back_clefable-mega.png",
+      "backSprite": "pokemon/mega_back_clefable-mega.png",
       "requiredStoneId": "clefablite"
     },
     {
@@ -18154,7 +19927,7 @@
         "liquid-ooze"
       ],
       "frontSprite": "https://pkmnchamps.github.io/images/sprites/forms/victreebel-mega.png",
-      "backSprite": "/pokemon/mega_back_victreebel-mega.png",
+      "backSprite": "pokemon/mega_back_victreebel-mega.png",
       "requiredStoneId": "victreebelite"
     },
     {
@@ -18187,7 +19960,7 @@
         "shell-armor"
       ],
       "frontSprite": "https://pkmnchamps.github.io/images/sprites/forms/slowbro-mega.png",
-      "backSprite": "/pokemon/mega_back_slowbro-mega.png",
+      "backSprite": "pokemon/mega_back_slowbro-mega.png",
       "requiredStoneId": "slowbronite"
     },
     {
@@ -18220,7 +19993,7 @@
         "shadow-tag"
       ],
       "frontSprite": "https://pkmnchamps.github.io/images/sprites/forms/gengar-mega.png",
-      "backSprite": "/pokemon/mega_back_gengar-mega.png",
+      "backSprite": "pokemon/mega_back_gengar-mega.png",
       "requiredStoneId": "gengarite"
     },
     {
@@ -18252,7 +20025,7 @@
         "parental-bond"
       ],
       "frontSprite": "https://pkmnchamps.github.io/images/sprites/forms/kangaskhan-mega.png",
-      "backSprite": "/pokemon/mega_back_kangaskhan-mega.png",
+      "backSprite": "pokemon/mega_back_kangaskhan-mega.png",
       "requiredStoneId": "kangaskhanite"
     },
     {
@@ -18285,7 +20058,7 @@
         "huge-power"
       ],
       "frontSprite": "https://pkmnchamps.github.io/images/sprites/forms/starmie-mega.png",
-      "backSprite": "/pokemon/mega_back_starmie-mega.png",
+      "backSprite": "pokemon/mega_back_starmie-mega.png",
       "requiredStoneId": "starmienite"
     },
     {
@@ -18318,7 +20091,7 @@
         "aerilate"
       ],
       "frontSprite": "https://pkmnchamps.github.io/images/sprites/forms/pinsir-mega.png",
-      "backSprite": "/pokemon/mega_back_pinsir-mega.png",
+      "backSprite": "pokemon/mega_back_pinsir-mega.png",
       "requiredStoneId": "pinsirite"
     },
     {
@@ -18351,7 +20124,7 @@
         "mold-breaker"
       ],
       "frontSprite": "https://pkmnchamps.github.io/images/sprites/forms/gyarados-mega.png",
-      "backSprite": "/pokemon/mega_back_gyarados-mega.png",
+      "backSprite": "pokemon/mega_back_gyarados-mega.png",
       "requiredStoneId": "gyaradosite"
     },
     {
@@ -18384,7 +20157,7 @@
         "tough-claws"
       ],
       "frontSprite": "https://pkmnchamps.github.io/images/sprites/forms/aerodactyl-mega.png",
-      "backSprite": "/pokemon/mega_back_aerodactyl-mega.png",
+      "backSprite": "pokemon/mega_back_aerodactyl-mega.png",
       "requiredStoneId": "aerodactylite"
     },
     {
@@ -18417,7 +20190,7 @@
         "multiscale"
       ],
       "frontSprite": "https://pkmnchamps.github.io/images/sprites/forms/dragonite-mega.png",
-      "backSprite": "/pokemon/mega_back_dragonite-mega.png",
+      "backSprite": "pokemon/mega_back_dragonite-mega.png",
       "requiredStoneId": "dragonitite"
     },
     {
@@ -18450,7 +20223,7 @@
         "mega-sol"
       ],
       "frontSprite": "https://pkmnchamps.github.io/images/sprites/forms/meganium-mega.png",
-      "backSprite": "/pokemon/mega_back_meganium-mega.png",
+      "backSprite": "pokemon/mega_back_meganium-mega.png",
       "requiredStoneId": "meganiumite"
     },
     {
@@ -18483,7 +20256,7 @@
         "dragonize"
       ],
       "frontSprite": "https://pkmnchamps.github.io/images/sprites/forms/feraligatr-mega.png",
-      "backSprite": "/pokemon/mega_back_feraligatr-mega.png",
+      "backSprite": "pokemon/mega_back_feraligatr-mega.png",
       "requiredStoneId": "feraligatrite"
     },
     {
@@ -18516,7 +20289,7 @@
         "mold-breaker"
       ],
       "frontSprite": "https://pkmnchamps.github.io/images/sprites/forms/ampharos-mega.png",
-      "backSprite": "/pokemon/mega_back_ampharos-mega.png",
+      "backSprite": "pokemon/mega_back_ampharos-mega.png",
       "requiredStoneId": "ampharosite"
     },
     {
@@ -18549,7 +20322,7 @@
         "sand-force"
       ],
       "frontSprite": "https://pkmnchamps.github.io/images/sprites/forms/steelix-mega.png",
-      "backSprite": "/pokemon/mega_back_steelix-mega.png",
+      "backSprite": "pokemon/mega_back_steelix-mega.png",
       "requiredStoneId": "steelixite"
     },
     {
@@ -18582,7 +20355,7 @@
         "technician"
       ],
       "frontSprite": "https://pkmnchamps.github.io/images/sprites/forms/scizor-mega.png",
-      "backSprite": "/pokemon/mega_back_scizor-mega.png",
+      "backSprite": "pokemon/mega_back_scizor-mega.png",
       "requiredStoneId": "scizorite"
     },
     {
@@ -18615,7 +20388,7 @@
         "skill-link"
       ],
       "frontSprite": "https://pkmnchamps.github.io/images/sprites/forms/heracross-mega.png",
-      "backSprite": "/pokemon/mega_back_heracross-mega.png",
+      "backSprite": "pokemon/mega_back_heracross-mega.png",
       "requiredStoneId": "heracronite"
     },
     {
@@ -18648,7 +20421,7 @@
         "stalwart"
       ],
       "frontSprite": "https://pkmnchamps.github.io/images/sprites/forms/skarmory-mega.png",
-      "backSprite": "/pokemon/mega_back_skarmory-mega.png",
+      "backSprite": "pokemon/mega_back_skarmory-mega.png",
       "requiredStoneId": "skarmorite"
     },
     {
@@ -18681,7 +20454,7 @@
         "solar-power"
       ],
       "frontSprite": "https://pkmnchamps.github.io/images/sprites/forms/houndoom-mega.png",
-      "backSprite": "/pokemon/mega_back_houndoom-mega.png",
+      "backSprite": "pokemon/mega_back_houndoom-mega.png",
       "requiredStoneId": "houndoominite"
     },
     {
@@ -18714,7 +20487,7 @@
         "sand-stream"
       ],
       "frontSprite": "https://pkmnchamps.github.io/images/sprites/forms/tyranitar-mega.png",
-      "backSprite": "/pokemon/mega_back_tyranitar-mega.png",
+      "backSprite": "pokemon/mega_back_tyranitar-mega.png",
       "requiredStoneId": "tyranitarite"
     },
     {
@@ -18747,7 +20520,7 @@
         "lightning-rod"
       ],
       "frontSprite": "https://pkmnchamps.github.io/images/sprites/forms/sceptile-mega.png",
-      "backSprite": "/pokemon/mega_back_sceptile-mega.png",
+      "backSprite": "pokemon/mega_back_sceptile-mega.png",
       "requiredStoneId": "sceptilite"
     },
     {
@@ -18780,7 +20553,7 @@
         "speed-boost"
       ],
       "frontSprite": "https://pkmnchamps.github.io/images/sprites/forms/blaziken-mega.png",
-      "backSprite": "/pokemon/mega_back_blaziken-mega.png",
+      "backSprite": "pokemon/mega_back_blaziken-mega.png",
       "requiredStoneId": "blazikenite"
     },
     {
@@ -18813,7 +20586,7 @@
         "swift-swim"
       ],
       "frontSprite": "https://pkmnchamps.github.io/images/sprites/forms/swampert-mega.png",
-      "backSprite": "/pokemon/mega_back_swampert-mega.png",
+      "backSprite": "pokemon/mega_back_swampert-mega.png",
       "requiredStoneId": "swampertite"
     },
     {
@@ -18846,7 +20619,7 @@
         "pixilate"
       ],
       "frontSprite": "https://pkmnchamps.github.io/images/sprites/forms/gardevoir-mega.png",
-      "backSprite": "/pokemon/mega_back_gardevoir-mega.png",
+      "backSprite": "pokemon/mega_back_gardevoir-mega.png",
       "requiredStoneId": "gardevoirite"
     },
     {
@@ -18879,7 +20652,7 @@
         "magic-bounce"
       ],
       "frontSprite": "https://pkmnchamps.github.io/images/sprites/forms/sableye-mega.png",
-      "backSprite": "/pokemon/mega_back_sableye-mega.png",
+      "backSprite": "pokemon/mega_back_sableye-mega.png",
       "requiredStoneId": "sablenite"
     },
     {
@@ -18912,7 +20685,7 @@
         "huge-power"
       ],
       "frontSprite": "https://pkmnchamps.github.io/images/sprites/forms/mawile-mega.png",
-      "backSprite": "/pokemon/mega_back_mawile-mega.png",
+      "backSprite": "pokemon/mega_back_mawile-mega.png",
       "requiredStoneId": "mawilite"
     },
     {
@@ -18944,7 +20717,7 @@
         "filter"
       ],
       "frontSprite": "https://pkmnchamps.github.io/images/sprites/forms/aggron-mega.png",
-      "backSprite": "/pokemon/mega_back_aggron-mega.png",
+      "backSprite": "pokemon/mega_back_aggron-mega.png",
       "requiredStoneId": "aggronite"
     },
     {
@@ -18977,7 +20750,7 @@
         "pure-power"
       ],
       "frontSprite": "https://pkmnchamps.github.io/images/sprites/forms/medicham-mega.png",
-      "backSprite": "/pokemon/mega_back_medicham-mega.png",
+      "backSprite": "pokemon/mega_back_medicham-mega.png",
       "requiredStoneId": "medichamite"
     },
     {
@@ -19009,7 +20782,7 @@
         "intimidate"
       ],
       "frontSprite": "https://pkmnchamps.github.io/images/sprites/forms/manectric-mega.png",
-      "backSprite": "/pokemon/mega_back_manectric-mega.png",
+      "backSprite": "pokemon/mega_back_manectric-mega.png",
       "requiredStoneId": "manectite"
     },
     {
@@ -19042,7 +20815,7 @@
         "strong-jaw"
       ],
       "frontSprite": "https://pkmnchamps.github.io/images/sprites/forms/sharpedo-mega.png",
-      "backSprite": "/pokemon/mega_back_sharpedo-mega.png",
+      "backSprite": "pokemon/mega_back_sharpedo-mega.png",
       "requiredStoneId": "sharpedonite"
     },
     {
@@ -19075,7 +20848,7 @@
         "sheer-force"
       ],
       "frontSprite": "https://pkmnchamps.github.io/images/sprites/forms/camerupt-mega.png",
-      "backSprite": "/pokemon/mega_back_camerupt-mega.png",
+      "backSprite": "pokemon/mega_back_camerupt-mega.png",
       "requiredStoneId": "cameruptite"
     },
     {
@@ -19108,7 +20881,7 @@
         "pixilate"
       ],
       "frontSprite": "https://pkmnchamps.github.io/images/sprites/forms/altaria-mega.png",
-      "backSprite": "/pokemon/mega_back_altaria-mega.png",
+      "backSprite": "pokemon/mega_back_altaria-mega.png",
       "requiredStoneId": "altarianite"
     },
     {
@@ -19140,7 +20913,7 @@
         "prankster"
       ],
       "frontSprite": "https://pkmnchamps.github.io/images/sprites/forms/banette-mega.png",
-      "backSprite": "/pokemon/mega_back_banette-mega.png",
+      "backSprite": "pokemon/mega_back_banette-mega.png",
       "requiredStoneId": "banettite"
     },
     {
@@ -19173,7 +20946,7 @@
         "levitate"
       ],
       "frontSprite": "https://pkmnchamps.github.io/images/sprites/forms/chimecho-mega.png",
-      "backSprite": "/pokemon/mega_back_chimecho-mega.png",
+      "backSprite": "pokemon/mega_back_chimecho-mega.png",
       "requiredStoneId": "chimechonite"
     },
     {
@@ -19205,7 +20978,7 @@
         "magic-bounce"
       ],
       "frontSprite": "https://pkmnchamps.github.io/images/sprites/forms/absol-mega.png",
-      "backSprite": "/pokemon/mega_back_absol-mega.png",
+      "backSprite": "pokemon/mega_back_absol-mega.png",
       "requiredStoneId": "absolite"
     },
     {
@@ -19237,7 +21010,7 @@
         "sharpness"
       ],
       "frontSprite": "https://pkmnchamps.github.io/images/sprites/forms/absol-mega-z.png",
-      "backSprite": "/pokemon/mega_back_absol-mega-z.png",
+      "backSprite": "pokemon/mega_back_absol-mega-z.png",
       "requiredStoneId": "absolite-z"
     },
     {
@@ -19269,7 +21042,7 @@
         "refrigerate"
       ],
       "frontSprite": "https://pkmnchamps.github.io/images/sprites/forms/glalie-mega.png",
-      "backSprite": "/pokemon/mega_back_glalie-mega.png",
+      "backSprite": "pokemon/mega_back_glalie-mega.png",
       "requiredStoneId": "glalitite"
     },
     {
@@ -19302,7 +21075,7 @@
         "aerilate"
       ],
       "frontSprite": "https://pkmnchamps.github.io/images/sprites/forms/salamence-mega.png",
-      "backSprite": "/pokemon/mega_back_salamence-mega.png",
+      "backSprite": "pokemon/mega_back_salamence-mega.png",
       "requiredStoneId": "salamencite"
     },
     {
@@ -19335,7 +21108,7 @@
         "tough-claws"
       ],
       "frontSprite": "https://pkmnchamps.github.io/images/sprites/forms/metagross-mega.png",
-      "backSprite": "/pokemon/mega_back_metagross-mega.png",
+      "backSprite": "pokemon/mega_back_metagross-mega.png",
       "requiredStoneId": "metagrossite"
     },
     {
@@ -19368,7 +21141,7 @@
         "levitate"
       ],
       "frontSprite": "https://pkmnchamps.github.io/images/sprites/forms/latias-mega.png",
-      "backSprite": "/pokemon/mega_back_latias-mega.png",
+      "backSprite": "pokemon/mega_back_latias-mega.png",
       "requiredStoneId": "latiasite"
     },
     {
@@ -19401,7 +21174,7 @@
         "levitate"
       ],
       "frontSprite": "https://pkmnchamps.github.io/images/sprites/forms/latios-mega.png",
-      "backSprite": "/pokemon/mega_back_latios-mega.png",
+      "backSprite": "pokemon/mega_back_latios-mega.png",
       "requiredStoneId": "latiosite"
     },
     {
@@ -19434,7 +21207,7 @@
         "delta-stream"
       ],
       "frontSprite": "https://pkmnchamps.github.io/images/sprites/forms/rayquaza-mega.png",
-      "backSprite": "/pokemon/mega_back_rayquaza-mega.png",
+      "backSprite": "pokemon/mega_back_rayquaza-mega.png",
       "requiredStoneId": "rayquazite"
     },
     {
@@ -19467,7 +21240,7 @@
         "contrary"
       ],
       "frontSprite": "https://pkmnchamps.github.io/images/sprites/forms/staraptor-mega.png",
-      "backSprite": "/pokemon/398_back.png",
+      "backSprite": "pokemon/398_back.png",
       "requiredStoneId": "staraptorite"
     },
     {
@@ -19500,7 +21273,7 @@
         "scrappy"
       ],
       "frontSprite": "https://pkmnchamps.github.io/images/sprites/forms/lopunny-mega.png",
-      "backSprite": "/pokemon/mega_back_lopunny-mega.png",
+      "backSprite": "pokemon/mega_back_lopunny-mega.png",
       "requiredStoneId": "lopunnite"
     },
     {
@@ -19533,7 +21306,7 @@
         "sand-force"
       ],
       "frontSprite": "https://pkmnchamps.github.io/images/sprites/forms/garchomp-mega.png",
-      "backSprite": "/pokemon/mega_back_garchomp-mega.png",
+      "backSprite": "pokemon/mega_back_garchomp-mega.png",
       "requiredStoneId": "garchompite"
     },
     {
@@ -19566,7 +21339,7 @@
         "levitate"
       ],
       "frontSprite": "https://pkmnchamps.github.io/images/sprites/forms/garchomp-mega-z.png",
-      "backSprite": "/pokemon/mega_back_garchomp-mega-z.png",
+      "backSprite": "pokemon/mega_back_garchomp-mega-z.png",
       "requiredStoneId": "garchompite-z"
     },
     {
@@ -19599,7 +21372,7 @@
         "adaptability"
       ],
       "frontSprite": "https://pkmnchamps.github.io/images/sprites/forms/lucario-mega.png",
-      "backSprite": "/pokemon/mega_back_lucario-mega.png",
+      "backSprite": "pokemon/mega_back_lucario-mega.png",
       "requiredStoneId": "lucarionite"
     },
     {
@@ -19632,7 +21405,7 @@
         "aura-shield"
       ],
       "frontSprite": "https://pkmnchamps.github.io/images/sprites/forms/lucario-mega-z.png",
-      "backSprite": "/pokemon/mega_back_lucario-mega-z.png",
+      "backSprite": "pokemon/mega_back_lucario-mega-z.png",
       "requiredStoneId": "lucarionite-z"
     },
     {
@@ -19665,7 +21438,7 @@
         "snow-warning"
       ],
       "frontSprite": "https://pkmnchamps.github.io/images/sprites/forms/abomasnow-mega.png",
-      "backSprite": "/pokemon/mega_back_abomasnow-mega.png",
+      "backSprite": "pokemon/mega_back_abomasnow-mega.png",
       "requiredStoneId": "abomasite"
     },
     {
@@ -19698,7 +21471,7 @@
         "inner-focus"
       ],
       "frontSprite": "https://pkmnchamps.github.io/images/sprites/forms/gallade-mega.png",
-      "backSprite": "/pokemon/mega_back_gallade-mega.png",
+      "backSprite": "pokemon/mega_back_gallade-mega.png",
       "requiredStoneId": "galladite"
     },
     {
@@ -19731,8 +21504,41 @@
         "snow-warning"
       ],
       "frontSprite": "https://pkmnchamps.github.io/images/sprites/forms/froslass-mega.png",
-      "backSprite": "/pokemon/mega_back_froslass-mega.png",
+      "backSprite": "pokemon/mega_back_froslass-mega.png",
       "requiredStoneId": "froslassite"
+    },
+    {
+      "basePokeId": 485,
+      "formSlug": "heatran-mega",
+      "nameKo": "메가히드런",
+      "nameJa": "メガヒードラン",
+      "nameEn": "heatran-mega",
+      "types": [
+        "불꽃",
+        "강철"
+      ],
+      "stats": {
+        "hp": 91,
+        "atk": 120,
+        "def": 106,
+        "spa": 175,
+        "spd": 141,
+        "spe": 67
+      },
+      "realStats": {
+        "hp": 166,
+        "atk": 140,
+        "def": 126,
+        "spa": 195,
+        "spd": 161,
+        "spe": 87
+      },
+      "abilities": [
+        "water-compaction"
+      ],
+      "frontSprite": "pokemon/mega_heatran.png",
+      "backSprite": "pokemon/mega_back_heatran-mega.png",
+      "requiredStoneId": "heatranite"
     },
     {
       "basePokeId": 500,
@@ -19764,7 +21570,7 @@
         "mold-breaker"
       ],
       "frontSprite": "https://pkmnchamps.github.io/images/sprites/forms/emboar-mega.png",
-      "backSprite": "/pokemon/mega_back_emboar-mega.png",
+      "backSprite": "pokemon/mega_back_emboar-mega.png",
       "requiredStoneId": "emboarite"
     },
     {
@@ -19797,7 +21603,7 @@
         "penetrating-drill"
       ],
       "frontSprite": "https://pkmnchamps.github.io/images/sprites/forms/excadrill-mega.png",
-      "backSprite": "/pokemon/mega_back_excadrill-mega.png",
+      "backSprite": "pokemon/mega_back_excadrill-mega.png",
       "requiredStoneId": "excadrillite"
     },
     {
@@ -19830,7 +21636,7 @@
         "healer"
       ],
       "frontSprite": "https://pkmnchamps.github.io/images/sprites/forms/audino-mega.png",
-      "backSprite": "/pokemon/mega_back_audino-mega.png",
+      "backSprite": "pokemon/mega_back_audino-mega.png",
       "requiredStoneId": "audinite"
     },
     {
@@ -19863,7 +21669,7 @@
         "shell-armor"
       ],
       "frontSprite": "https://pkmnchamps.github.io/images/sprites/forms/scolipede-mega.png",
-      "backSprite": "/pokemon/545_back.png",
+      "backSprite": "pokemon/545_back.png",
       "requiredStoneId": "scolipedite"
     },
     {
@@ -19896,7 +21702,7 @@
         "intimidate"
       ],
       "frontSprite": "https://pkmnchamps.github.io/images/sprites/forms/scrafty-mega.png",
-      "backSprite": "/pokemon/560_back.png",
+      "backSprite": "pokemon/560_back.png",
       "requiredStoneId": "scraftite"
     },
     {
@@ -19928,7 +21734,7 @@
         "eelevate"
       ],
       "frontSprite": "https://pkmnchamps.github.io/images/sprites/forms/eelektross-mega.png",
-      "backSprite": "/pokemon/604_back.png",
+      "backSprite": "pokemon/604_back.png",
       "requiredStoneId": "eelektrossite"
     },
     {
@@ -19961,7 +21767,7 @@
         "infiltrator"
       ],
       "frontSprite": "https://pkmnchamps.github.io/images/sprites/forms/chandelure-mega.png",
-      "backSprite": "/pokemon/mega_back_chandelure-mega.png",
+      "backSprite": "pokemon/mega_back_chandelure-mega.png",
       "requiredStoneId": "chandelurite"
     },
     {
@@ -19994,7 +21800,7 @@
         "unseen-fist"
       ],
       "frontSprite": "https://pkmnchamps.github.io/images/sprites/forms/golurk-mega.png",
-      "backSprite": "/pokemon/mega_back_golurk-mega.png",
+      "backSprite": "pokemon/mega_back_golurk-mega.png",
       "requiredStoneId": "golurkite"
     },
     {
@@ -20027,7 +21833,7 @@
         "bulletproof"
       ],
       "frontSprite": "https://pkmnchamps.github.io/images/sprites/forms/chesnaught-mega.png",
-      "backSprite": "/pokemon/mega_back_chesnaught-mega.png",
+      "backSprite": "pokemon/mega_back_chesnaught-mega.png",
       "requiredStoneId": "chesnaughtite"
     },
     {
@@ -20060,7 +21866,7 @@
         "levitate"
       ],
       "frontSprite": "https://pkmnchamps.github.io/images/sprites/forms/delphox-mega.png",
-      "backSprite": "/pokemon/mega_back_delphox-mega.png",
+      "backSprite": "pokemon/mega_back_delphox-mega.png",
       "requiredStoneId": "delphoxite"
     },
     {
@@ -20093,7 +21899,7 @@
         "protean"
       ],
       "frontSprite": "https://pkmnchamps.github.io/images/sprites/forms/greninja-mega.png",
-      "backSprite": "/pokemon/mega_back_greninja-mega.png",
+      "backSprite": "pokemon/mega_back_greninja-mega.png",
       "requiredStoneId": "greninjite"
     },
     {
@@ -20126,7 +21932,7 @@
         "fire-mane"
       ],
       "frontSprite": "https://pkmnchamps.github.io/images/sprites/forms/pyroar-mega.png",
-      "backSprite": "/pokemon/668_back.png",
+      "backSprite": "pokemon/668_back.png",
       "requiredStoneId": "pyroarite"
     },
     {
@@ -20191,7 +21997,7 @@
         "contrary"
       ],
       "frontSprite": "https://pkmnchamps.github.io/images/sprites/forms/malamar-mega.png",
-      "backSprite": "/pokemon/687_back.png",
+      "backSprite": "pokemon/687_back.png",
       "requiredStoneId": "malamarite"
     },
     {
@@ -20224,7 +22030,7 @@
         "tough-claws"
       ],
       "frontSprite": "https://pkmnchamps.github.io/images/sprites/forms/barbaracle-mega.png",
-      "backSprite": "/pokemon/689_back.png",
+      "backSprite": "pokemon/689_back.png",
       "requiredStoneId": "barbaraclite"
     },
     {
@@ -20257,7 +22063,7 @@
         "regenerator"
       ],
       "frontSprite": "https://pkmnchamps.github.io/images/sprites/forms/dragalge-mega.png",
-      "backSprite": "/pokemon/691_back.png",
+      "backSprite": "pokemon/691_back.png",
       "requiredStoneId": "dragalgite"
     },
     {
@@ -20290,7 +22096,7 @@
         "no-guard"
       ],
       "frontSprite": "https://pkmnchamps.github.io/images/sprites/forms/hawlucha-mega.png",
-      "backSprite": "/pokemon/mega_back_hawlucha-mega.png",
+      "backSprite": "pokemon/mega_back_hawlucha-mega.png",
       "requiredStoneId": "hawluchite"
     },
     {
@@ -20323,7 +22129,7 @@
         "magic-bounce"
       ],
       "frontSprite": "https://pkmnchamps.github.io/images/sprites/forms/diancie-mega.png",
-      "backSprite": "/pokemon/mega_back_diancie-mega.png",
+      "backSprite": "pokemon/mega_back_diancie-mega.png",
       "requiredStoneId": "diancite"
     },
     {
@@ -20356,7 +22162,7 @@
         "iron-fist"
       ],
       "frontSprite": "https://pkmnchamps.github.io/images/sprites/forms/crabominable-mega.png",
-      "backSprite": "/pokemon/mega_back_crabominable-mega.png",
+      "backSprite": "pokemon/mega_back_crabominable-mega.png",
       "requiredStoneId": "crabominite"
     },
     {
@@ -20389,7 +22195,7 @@
         "tough-claws"
       ],
       "frontSprite": "https://pkmnchamps.github.io/images/sprites/forms/golisopod-mega.png",
-      "backSprite": "/pokemon/mega_back_golisopod-mega.png",
+      "backSprite": "pokemon/mega_back_golisopod-mega.png",
       "requiredStoneId": "golisopodite"
     },
     {
@@ -20422,7 +22228,7 @@
         "berserk"
       ],
       "frontSprite": "https://pkmnchamps.github.io/images/sprites/forms/drampa-mega.png",
-      "backSprite": "/pokemon/mega_back_drampa-mega.png",
+      "backSprite": "pokemon/mega_back_drampa-mega.png",
       "requiredStoneId": "drampite"
     },
     {
@@ -20454,7 +22260,7 @@
         "defiant"
       ],
       "frontSprite": "https://pkmnchamps.github.io/images/sprites/forms/falinks-mega.png",
-      "backSprite": "/pokemon/870_back.png",
+      "backSprite": "pokemon/870_back.png",
       "requiredStoneId": "falinksite"
     },
     {
@@ -20487,7 +22293,7 @@
         "spicy-spray"
       ],
       "frontSprite": "https://pkmnchamps.github.io/images/sprites/forms/scovillain-mega.png",
-      "backSprite": "/pokemon/mega_back_scovillain-mega.png",
+      "backSprite": "pokemon/mega_back_scovillain-mega.png",
       "requiredStoneId": "scovillainite"
     },
     {
@@ -20520,8 +22326,110 @@
         "adaptability"
       ],
       "frontSprite": "https://pkmnchamps.github.io/images/sprites/forms/glimmora-mega.png",
-      "backSprite": "/pokemon/mega_back_glimmora-mega.png",
+      "backSprite": "pokemon/mega_back_glimmora-mega.png",
       "requiredStoneId": "glimmorite"
+    },
+    {
+      "basePokeId": 978,
+      "basePokeCode": "0978-000",
+      "formSlug": "tatsugiri-curly-mega",
+      "nameKo": "메가싸리용",
+      "nameJa": "メガシャリタツ",
+      "nameEn": "tatsugiri-curly-mega",
+      "types": [
+        "드래곤",
+        "물"
+      ],
+      "stats": {
+        "hp": 68,
+        "atk": 65,
+        "def": 90,
+        "spa": 135,
+        "spd": 125,
+        "spe": 92
+      },
+      "realStats": {
+        "hp": 143,
+        "atk": 85,
+        "def": 110,
+        "spa": 155,
+        "spd": 145,
+        "spe": 112
+      },
+      "abilities": [
+        "special-order"
+      ],
+      "frontSprite": "pokemon/mega_tatsugiri_curly.png",
+      "backSprite": "pokemon/mega_back_tatsugiri-curlymega.png",
+      "requiredStoneId": "tatsugirinite"
+    },
+    {
+      "basePokeId": 978,
+      "basePokeCode": "0978-001",
+      "formSlug": "tatsugiri-droopy-mega",
+      "nameKo": "메가싸리용",
+      "nameJa": "メガシャリタツ",
+      "nameEn": "tatsugiri-droopy-mega",
+      "types": [
+        "드래곤",
+        "물"
+      ],
+      "stats": {
+        "hp": 68,
+        "atk": 65,
+        "def": 90,
+        "spa": 135,
+        "spd": 125,
+        "spe": 92
+      },
+      "realStats": {
+        "hp": 143,
+        "atk": 85,
+        "def": 110,
+        "spa": 155,
+        "spd": 145,
+        "spe": 112
+      },
+      "abilities": [
+        "special-order"
+      ],
+      "frontSprite": "pokemon/mega_tatsugiri_droopy.png",
+      "backSprite": "pokemon/mega_back_tatsugiri-droopymega.png",
+      "requiredStoneId": "tatsugirinite"
+    },
+    {
+      "basePokeId": 978,
+      "basePokeCode": "0978-002",
+      "formSlug": "tatsugiri-stretchy-mega",
+      "nameKo": "메가싸리용",
+      "nameJa": "メガシャリタツ",
+      "nameEn": "tatsugiri-stretchy-mega",
+      "types": [
+        "드래곤",
+        "물"
+      ],
+      "stats": {
+        "hp": 68,
+        "atk": 65,
+        "def": 90,
+        "spa": 135,
+        "spd": 125,
+        "spe": 92
+      },
+      "realStats": {
+        "hp": 143,
+        "atk": 85,
+        "def": 110,
+        "spa": 155,
+        "spd": 145,
+        "spe": 112
+      },
+      "abilities": [
+        "special-order"
+      ],
+      "frontSprite": "pokemon/mega_tatsugiri_stretchy.png",
+      "backSprite": "pokemon/mega_back_tatsugiri-stretchymega.png",
+      "requiredStoneId": "tatsugirinite"
     },
     {
       "basePokeId": 998,
@@ -20553,7 +22461,7 @@
         "thermal-exchange"
       ],
       "frontSprite": "https://pkmnchamps.github.io/images/sprites/forms/baxcalibur-mega.png",
-      "backSprite": "/pokemon/mega_back_baxcalibur-mega.png",
+      "backSprite": "pokemon/mega_back_baxcalibur-mega.png",
       "requiredStoneId": "baxcaliburite"
     }
   ]

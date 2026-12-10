@@ -36,7 +36,7 @@
     async function loadPokemonQuizDataset() {
       if (allPokemonQuizData.length > 0) return allPokemonQuizData;
       try {
-        const res = await fetch('pokemon_quiz_data.json?v=5.4.1');
+        const res = await fetch('pokemon_quiz_data.json?v=5.5.0');
         const data = await res.json();
         allPokemonQuizData = data.pokemons || [];
         allPokemonQuizData.sort((a, b) => (a.id - b.id) || (a.code || '').localeCompare(b.code || ''));

@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>치지직 대규모 시청자 추첨 & 룰렛 & 포켓몬 배틀 v5.4.1 | Chzzk Mega Raffle & Pokemon Battle</title>
+  <title>치지직 대규모 시청자 추첨 & 룰렛 & 포켓몬 배틀 v5.5.0 | Chzzk Mega Raffle & Pokemon Battle</title>
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="icon" type="image/png" sizes="32x32" href="favicon.png">
   <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
@@ -14,7 +14,7 @@
   <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;700;800&display=swap" rel="stylesheet">
   <script defer src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
-  <link rel="stylesheet" href="css/styles.css?v=5.4.1">
+  <link rel="stylesheet" href="css/styles.css?v=5.5.0">
 </head>
 <body>
   <!-- Ambient Tab Mascot Backgrounds -->
@@ -642,7 +642,7 @@
         <div id="pokeBattleSetupStage" class="panel">
           <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; flex-wrap: wrap; gap: 10px;">
             <div class="panel-title" style="margin-bottom: 0;">
-              <span>⚔️ 포켓몬 턴제 집단지성 배틀 (공식 258마리 & M-C 도구 180+종 · 레귤레이션 M-C)</span>
+              <span>⚔️ 포켓몬 턴제 집단지성 배틀 (공식 284마리 & M-D 도구 190+종 · 레귤레이션 M-D)</span>
             </div>
             
             <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
@@ -798,7 +798,7 @@
 
               <div style="display: flex; gap: 8px; width: 100%;">
                 <button type="button" class="btn btn-secondary" style="flex: 1; padding: 8px; font-size: 12px;" onclick="openPokemonPicker('streamer')">
-                  🔍 258마리 중 선택
+                  🔍 284마리 중 선택
                 </button>
                 <button type="button" class="btn-chip btn-chip-secondary" style="padding: 8px 12px; font-size: 12px;" onclick="randomizeCurrentSlot('streamer')">
                   🎲 랜덤
@@ -869,7 +869,7 @@
 
               <div style="display: flex; gap: 8px; width: 100%;">
                 <button type="button" class="btn btn-secondary" style="flex: 1; padding: 8px; font-size: 12px;" onclick="openPokemonPicker('viewers')">
-                  🔍 258마리 중 선택
+                  🔍 284마리 중 선택
                 </button>
                 <button type="button" class="btn-chip btn-chip-secondary" style="padding: 8px 12px; font-size: 12px;" onclick="randomizeCurrentSlot('viewers')">
                   🎲 랜덤
@@ -1580,14 +1580,14 @@
     </div>
   </div>
 
-  <!-- 🔍 258 Pokemon Picker Modal (포켓몬 258마리 선택 모달) -->
+  <!-- 🔍 284 Pokemon Picker Modal (포켓몬 284마리 선택 모달) -->
   <div id="pokemonPickerModal" class="modal-backdrop" role="dialog" aria-modal="true">
     <div class="modal-content" style="max-width: 820px; max-height: 88vh; display: flex; flex-direction: column;">
       <div class="modal-header">
         <div style="display: flex; align-items: center; gap: 10px;">
           <span style="font-size: 24px;">🔴</span>
           <div>
-            <div style="font-size: 17px; font-weight: 900; color: #fff;">포켓몬 챔피언스 엔트리 선택 (공식 258마리 · 레귤레이션 M-C)</div>
+            <div style="font-size: 17px; font-weight: 900; color: #fff;">포켓몬 챔피언스 엔트리 선택 (공식 284마리 · 레귤레이션 M-D)</div>
             <div style="font-size: 11px; color: var(--text-sub);" id="pokemonPickerTargetLabel">스트리머의 포켓몬을 선택하세요</div>
           </div>
         </div>
@@ -1937,7 +1937,7 @@
           <span style="font-size: 24px;">🛠️</span>
           <div>
             <div style="font-size: 17px; font-weight: 900; color: #fff;">포켓몬 퀴즈 데이터 개발자 검수 & 시뮬레이터</div>
-            <div style="font-size: 11px; color: var(--text-sub);">235종 포켓몬 도감 설명, 실루엣, 초성, 울음소리 및 정답 판독 엔진을 검수합니다.</div>
+            <div style="font-size: 11px; color: var(--text-sub);">284종 포켓몬 도감 설명, 실루엣, 초성, 울음소리 및 정답 판독 엔진을 검수합니다.</div>
           </div>
         </div>
         <button type="button" class="modal-close-btn" onclick="closeQuizInspectorModal()" aria-label="창 닫기">✕</button>
@@ -1987,9 +1987,9 @@
 
           <!-- Pokemon Scrollable List -->
           <div id="quizInspectorList" style="flex: 1; overflow-y: auto; max-height: 480px; display: flex; flex-direction: column; gap: 6px; padding-right: 4px;">
-            <!-- 235 Pokemon Cards dynamically rendered -->
+            <!-- 284 Pokemon Cards dynamically rendered -->
           </div>
-          <div id="quizInspectorCountText" style="font-size: 11px; color: var(--text-sub); text-align: right;">총 235마리</div>
+          <div id="quizInspectorCountText" style="font-size: 11px; color: var(--text-sub); text-align: right;">총 284마리</div>
         </div>
 
         <!-- Right: Inspector Simulator & Previews -->
@@ -3227,11 +3227,11 @@
 
   <canvas id="confettiCanvas"></canvas>
 
-  <script src="js/core.js?v=5.4.1"></script>
-  <script src="js/roulette.js?v=5.4.1"></script>
-  <script src="js/poll.js?v=5.4.1"></script>
-  <script src="js/voltorb.js?v=5.4.1"></script>
-  <script src="js/pokebattle.js?v=5.4.1"></script>
-  <script src="js/pokequiz.js?v=5.4.1"></script>
+  <script src="js/core.js?v=5.5.0"></script>
+  <script src="js/roulette.js?v=5.5.0"></script>
+  <script src="js/poll.js?v=5.5.0"></script>
+  <script src="js/voltorb.js?v=5.5.0"></script>
+  <script src="js/pokebattle.js?v=5.5.0"></script>
+  <script src="js/pokequiz.js?v=5.5.0"></script>
 </body>
 </html>

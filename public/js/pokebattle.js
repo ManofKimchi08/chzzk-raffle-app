@@ -130,7 +130,7 @@
 
     async function loadPokemonDataset() {
       try {
-        const res = await fetch('pokemon_data.json?v=5.4.1');
+        const res = await fetch('pokemon_data.json?v=5.5.0');
         const data = await res.json();
         allPokemonData = data.pokemons || [];
         allPokemonData.sort((a, b) => (a.id - b.id) || (a.code || '').localeCompare(b.code || ''));
@@ -196,7 +196,12 @@
     function getAvailableMegaEvolution(poke, itemId) {
       if (!poke || !allMegaEvolutions || allMegaEvolutions.length === 0) return null;
       const itemObj = getItemObj(itemId);
-      const candidates = allMegaEvolutions.filter(m => m.basePokeId === poke.id);
+      const exactCodeCandidates = poke.code
+        ? allMegaEvolutions.filter(m => m.basePokeCode && m.basePokeCode === poke.code)
+        : [];
+      const candidates = exactCodeCandidates.length > 0
+        ? exactCodeCandidates
+        : allMegaEvolutions.filter(m => m.basePokeId === poke.id);
       if (candidates.length === 0) return null;
 
       for (const c of candidates) {
@@ -231,8 +236,9 @@
 
       const competitiveIds = [
         'life-orb', 'focus-sash', 'leftovers', 'choice-scarf', 'choice-band', 'choice-specs',
-        'assault-vest', 'sitrus-berry', 'lum-berry', 'expert-belt', 'rocky-helmet', 'eviolite',
-        'scope-lens', 'kings-rock', 'black-sludge', 'big-root', 'white-herb', 'weakness-policy',
+        'assault-vest', 'weakness-policy', 'flame-orb', 'toxic-orb', 'adrenaline-orb', 'mirror-herb',
+        'sitrus-berry', 'lum-berry', 'expert-belt', 'rocky-helmet', 'eviolite',
+        'scope-lens', 'kings-rock', 'black-sludge', 'big-root', 'white-herb',
         'focus-band', 'covert-cloak', 'punching-glove', 'clear-amulet', 'booster-energy', 'loaded-dice',
         'heavy-duty-boots', 'safety-goggles', 'air-balloon', 'eject-button', 'red-card'
       ];
@@ -641,8 +647,9 @@
       team[pokePickerSlotIdx].pokemon = JSON.parse(JSON.stringify(found));
       team[pokePickerSlotIdx].isMega = false;
 
-      // Auto-suggest Mega Stone if available
-      const megaForm = allMegaEvolutions.find(m => m.basePokeId === found.id);
+      // Auto-suggest Mega Stone if available (prefer exact form code match)
+      const megaForm = (found.code && allMegaEvolutions.find(m => m.basePokeCode === found.code))
+        || allMegaEvolutions.find(m => m.basePokeId === found.id);
       if (megaForm && megaForm.requiredStoneId) {
         team[pokePickerSlotIdx].item = megaForm.requiredStoneId;
       }
@@ -1169,6 +1176,10 @@
         streamerTeam[i].toxicTurns = 0;
         streamerTeam[i].destinyBond = false;
         streamerTeam[i].flinched = false;
+        streamerTeam[i].flashFireBoost = false;
+        streamerTeam[i].battleBondTriggered = false;
+        streamerTeam[i].proteanTriggered = false;
+        streamerTeam[i].slowStartTurns = 0;
 
         streamerTeam[i].movesPP = sP.moves.map(m => ({
           name: m.name,
@@ -1192,6 +1203,10 @@
         viewersTeam[i].toxicTurns = 0;
         viewersTeam[i].destinyBond = false;
         viewersTeam[i].flinched = false;
+        viewersTeam[i].flashFireBoost = false;
+        viewersTeam[i].battleBondTriggered = false;
+        viewersTeam[i].proteanTriggered = false;
+        viewersTeam[i].slowStartTurns = 0;
         viewersTeam[i].movesPP = vP.moves.map(m => ({
           name: m.name,
           currentPP: (m.pp !== undefined ? m.pp : (m.max_pp || 15)),
@@ -1300,7 +1315,20 @@
       }
 
       playPokeBattleBgm('normal', 400);
-      startSimultaneousPokeTurn();
+      const sLeadAb = (streamerTeam[streamerActiveIdx]?.pokemon?.abilities) || [];
+      const vLeadAb = (viewersTeam[viewersActiveIdx]?.pokemon?.abilities) || [];
+      const entryAbSet = ['special-order', 'slow-start', 'intimidate'];
+      if (sLeadAb.some(a => entryAbSet.includes(a)) || vLeadAb.some(a => entryAbSet.includes(a))) {
+        (async () => {
+          await applySwitchInAbilities('streamer');
+          if (!pokeBattleState.active) return;
+          await applySwitchInAbilities('viewers');
+          if (!pokeBattleState.active) return;
+          startSimultaneousPokeTurn();
+        })();
+      } else {
+        startSimultaneousPokeTurn();
+      }
     }
     window.launchPokeBattleActual = launchPokeBattleActual;
 
@@ -1981,6 +2009,8 @@
         await handleFaintPhase(sideKey);
         return;
       }
+      await applySwitchInAbilities(sideKey);
+      if (!pokeBattleState.active) return;
 
       pokeBattleState.round++;
       pokeBattleState.stats.totalRounds++;
@@ -2185,6 +2215,9 @@
       slot.destinyBond = false;
       slot.protected = false;
       slot.protectCount = 0;
+      slot.flashFireBoost = false;
+      slot.proteanTriggered = false;
+      slot.slowStartTurns = 0;
       if (slot.status === 'tox') {
         slot.toxicTurns = 1;
       }
@@ -2195,6 +2228,7 @@
       let spe = calculateLevel50Stat(slot.pokemon.stats.spe);
       if (slot.rankSpe) spe = getPokeStatWithRank(spe, slot.rankSpe);
       if (normalizePokeItemId(slot.item) === 'choice_scarf') spe = Math.floor(spe * 1.5);
+      if (slot.slowStartTurns && slot.slowStartTurns > 0) spe = Math.floor(spe * 0.5);
       if (slot.status === 'par') spe = Math.floor(spe * 0.5); // 마비 시 스피드 50%
       return Math.max(1, spe);
     }
@@ -2755,11 +2789,11 @@
               </div>
               <div style="display: flex; justify-content: space-between; font-size: 11px; color: var(--text-sub); margin-top: 2px;">
                 <span>${m.category === '변화' ? '🛡️ 랭크업/상태' : `위력 ${m.power} / 명중 ${m.acc}%`}</span>
-                <span>${isOutOfPP ? '<b style="color: #ef4444;">PP 0 소진</b>' : (isBanned ? '<b style="color: #ef4444;">🚫 M-C 규정 금지</b>' : '')}</span>
+                <span>${isOutOfPP ? '<b style="color: #ef4444;">PP 0 소진</b>' : (isBanned ? '<b style="color: #ef4444;">🚫 M-D 규정 금지</b>' : '')}</span>
               </div>
               ${isChoiceLocked ? '<div style="font-size: 9px; color: #f43f5e;">구애도구로 기술 고정됨</div>' : ''}
               ${isAssaultVestBlocked ? '<div style="font-size: 9px; color: #f43f5e;">돌격조끼로 변화기 불가</div>' : ''}
-              ${isBanned ? '<div style="font-size: 9px; color: #ef4444; font-weight: 800;">🚫 포챔스 레귤레이션 M-C 사용 금지 기술</div>' : ''}
+              ${isBanned ? '<div style="font-size: 9px; color: #ef4444; font-weight: 800;">🚫 포챔스 레귤레이션 M-D 사용 금지 기술</div>' : ''}
             </button>
           `;
         }).join('');
@@ -2855,7 +2889,7 @@
       }
       const move = sSlot.pokemon.moves[moveIdx];
       if ((sSlot.pokemon.name === '왕구리' && move.name === '막치기') || (sSlot.pokemon.name === '브리두라스' && (move.name === '미러코트' || move.name === '메탈버스트'))) {
-        showToast(`🚫 [${move.name}]은(는) 포챔스 레귤레이션 M-C 규정상 사용이 금지되어 있습니다.`, '🚫');
+        showToast(`🚫 [${move.name}]은(는) 포챔스 레귤레이션 M-D 규정상 사용이 금지되어 있습니다.`, '🚫');
         return;
       }
       const willMega = streamerMegaSelected && !streamerTeamHasMegaEvolved && getAvailableMegaEvolution(sSlot.pokemon, sSlot.item);
@@ -4373,7 +4407,102 @@
         itemBadge.innerHTML = `<span class="mega-tag-badge">🧬 MEGA</span> ${stoneObj.name}`;
       }
 
+      // Ver. 1.3.0: slot.flashFireBoost is intentionally preserved across Mega Evolution!
+      slot.slowStartTurns = 0;
+      slot.proteanTriggered = false;
+
       await new Promise(r => setTimeout(r, 1300));
+      if (!pokeBattleState.active) return;
+
+      // Trigger Mega entry abilities such as Mega Tatsugiri's Special Order (특상: 등장/진화 시 특공 +1)
+      if ((poke.abilities || []).includes('special-order')) {
+        await applySwitchInAbilities(isStreamer ? 'streamer' : 'viewers');
+      }
+    }
+
+    async function checkOpponentMirrorHerb(boosterSide, positiveDeltas) {
+      if (!pokeBattleState.active || !positiveDeltas) return;
+      const oppSide = boosterSide === 'streamer' ? 'viewers' : 'streamer';
+      const oppSlot = oppSide === 'streamer' ? streamerTeam[streamerActiveIdx] : viewersTeam[viewersActiveIdx];
+      if (!oppSlot || oppSlot.fainted || oppSlot.currentHP <= 0 || oppSlot.itemUsed) return;
+      if (normalizePokeItemId(oppSlot.item) !== 'mirror_herb') return;
+
+      let copiedAny = false;
+      const statKeys = ['rankAtk', 'rankDef', 'rankSpA', 'rankSpD', 'rankSpe'];
+      statKeys.forEach(k => {
+        const delta = Number(positiveDeltas[k] || 0);
+        if (delta > 0) {
+          const prev = oppSlot[k] || 0;
+          const next = Math.min(6, prev + delta);
+          if (next > prev) {
+            oppSlot[k] = next;
+            copiedAny = true;
+          }
+        }
+      });
+
+      if (copiedAny) {
+        oppSlot.itemUsed = true;
+        oppSlot.item = 'none';
+        updateArenaActivePokemonUI();
+        setBattleDialogue(`🌿 <b>[${escapeHtml(oppSlot.pokemon.name)}]</b>은(는) <b>흉내허브</b>로 상대의 능력 상승을 복사했다!`);
+        await new Promise(r => setTimeout(r, 650));
+      }
+    }
+
+    async function applySwitchInAbilities(side) {
+      if (!pokeBattleState.active) return;
+      const isStreamer = side === 'streamer';
+      const slot = isStreamer ? streamerTeam[streamerActiveIdx] : viewersTeam[viewersActiveIdx];
+      const oppSlot = isStreamer ? viewersTeam[viewersActiveIdx] : streamerTeam[streamerActiveIdx];
+      if (!slot || slot.fainted || slot.currentHP <= 0 || !slot.pokemon) return;
+
+      const abilities = slot.pokemon.abilities || [];
+
+      // 1. Special Order (특상 - 메가싸리용: 등장 시 특수공격 +1랭크)
+      if (abilities.includes('special-order')) {
+        const prev = slot.rankSpA || 0;
+        slot.rankSpA = Math.min(6, prev + 1);
+        updateArenaActivePokemonUI();
+        setBattleDialogue(`🍣 <b>[${escapeHtml(slot.pokemon.name)}]</b>의 특성 <b>「특상」</b> 발동! 특수공격이 상승했다! (+1랭크)`);
+        await new Promise(r => setTimeout(r, 650));
+        if (!pokeBattleState.active) return;
+        if (slot.rankSpA > prev) {
+          await checkOpponentMirrorHerb(side, { rankSpA: slot.rankSpA - prev });
+        }
+      }
+
+      // 2. Slow Start (슬로스타트 - 레지기가스: 등장 후 5턴 동안 공격·스피드 반감)
+      if (abilities.includes('slow-start')) {
+        slot.slowStartTurns = 5;
+        setBattleDialogue(`🐢 <b>[${escapeHtml(slot.pokemon.name)}]</b>은(는) 특성 <b>「슬로스타트」</b> 때문에 아직 컨디션이 올라오지 않는다!`);
+        await new Promise(r => setTimeout(r, 650));
+        if (!pokeBattleState.active) return;
+      }
+
+      // 3. Intimidate (위협 + 상대 주눅구슬 Adrenaline Orb 반응)
+      if (abilities.includes('intimidate') && oppSlot && !oppSlot.fainted && oppSlot.currentHP > 0 && oppSlot.pokemon) {
+        const oppAb = oppSlot.pokemon.abilities || [];
+        const oppItemNorm = normalizePokeItemId(oppSlot.item);
+        const immune = oppAb.includes('clear-body') || oppAb.includes('white-smoke') || oppAb.includes('inner-focus') || oppAb.includes('oblivious') || oppAb.includes('scrappy') || oppItemNorm === 'clear_amulet';
+        if (!immune) {
+          oppSlot.rankAtk = Math.max(-6, (oppSlot.rankAtk || 0) - 1);
+          updateArenaActivePokemonUI();
+          setBattleDialogue(`😠 <b>[${escapeHtml(slot.pokemon.name)}]</b>의 <b>「위협」</b>! <b>[${escapeHtml(oppSlot.pokemon.name)}]</b>의 공격이 떨어졌다! (-1랭크)`);
+          await new Promise(r => setTimeout(r, 650));
+          if (!pokeBattleState.active) return;
+        }
+        if (oppItemNorm === 'adrenaline_orb' && !oppSlot.itemUsed && (oppSlot.rankSpe || 0) < 6) {
+          oppSlot.itemUsed = true;
+          oppSlot.item = 'none';
+          oppSlot.rankSpe = Math.min(6, (oppSlot.rankSpe || 0) + 1);
+          updateArenaActivePokemonUI();
+          setBattleDialogue(`🔮 <b>[${escapeHtml(oppSlot.pokemon.name)}]</b>의 <b>주눅구슬</b> 발동! 스피드가 상승했다! (+1랭크)`);
+          await new Promise(r => setTimeout(r, 650));
+          if (!pokeBattleState.active) return;
+          await checkOpponentMirrorHerb(isStreamer ? 'viewers' : 'streamer', { rankSpe: 1 });
+        }
+      }
     }
 
     async function applySwitchInEntryHazards(side) {
@@ -4423,7 +4552,8 @@
           spr.style.transform = 'scale(0.5)';
           setTimeout(() => { spr.style.transform = 'scale(1)'; }, 300);
         }
-        await applySwitchInEntryHazards('streamer');
+        const hz = await applySwitchInEntryHazards('streamer');
+        if (!hz.fainted) await applySwitchInAbilities('streamer');
       } else {
         resetSlotOnSwitchOut(viewersTeam[viewersActiveIdx]);
         viewersActiveIdx = targetIdx;
@@ -4438,7 +4568,8 @@
           spr.style.transform = 'scale(0.5)';
           setTimeout(() => { spr.style.transform = 'scale(1)'; }, 300);
         }
-        await applySwitchInEntryHazards('viewers');
+        const hz = await applySwitchInEntryHazards('viewers');
+        if (!hz.fainted) await applySwitchInAbilities('viewers');
       }
       await new Promise(r => setTimeout(r, 900));
     }
@@ -7921,11 +8052,30 @@
       let finalDamage = 0;
       let effectiveMoveType = move ? move.type : '노말';
 
+      let flashFireAbsorbed = false;
+      let stormDrainAbsorbed = false;
+
+      // Protean (변환자재 - 등장 후 첫 기술 사용 시 자신의 타입을 기술 타입으로 변경)
+      if (!isStruggle && (attacker.abilities || []).includes('protean') && !attackerSlot.proteanTriggered && move && move.type) {
+        attackerSlot.proteanTriggered = true;
+        if (!(attacker.types.length === 1 && attacker.types[0] === move.type)) {
+          attacker.types = [move.type];
+          updateArenaActivePokemonUI();
+          setBattleDialogue(`🎭 <b>[${escapeHtml(attacker.name)}]</b>의 특성 <b>「변환자재」</b>! <b>${escapeHtml(move.type)}</b> 타입으로 변화했다!`);
+          await new Promise(r => setTimeout(r, 550));
+        }
+      }
+
       if (hit && !isStatusMove) {
         // Psyshock / Psystrike / Secret Sword target physical Defense even though they are Special moves!
+        // Body Press (바디프레스) uses user's Defense stat & Defense rank instead of Attack!
+        const isBodyPress = move.name === '바디프레스';
         const targetsPhysicalDef = !isSpecial || (move.name === '사이코쇼크' || move.name === '사이코브레이크' || move.name === '신비의칼');
-        let atkStat = calculateLevel50Stat(isSpecial ? attacker.stats.spa : attacker.stats.atk);
+        let atkStat = calculateLevel50Stat(isSpecial ? attacker.stats.spa : (isBodyPress ? attacker.stats.def : attacker.stats.atk));
         let defStat = calculateLevel50Stat(targetsPhysicalDef ? defender.stats.def : defender.stats.spd);
+
+        const attackerHasUnaware = (attacker.abilities || []).includes('unaware');
+        const defenderHasUnaware = (defender.abilities || []).includes('unaware');
 
         // Critical Hit (High critical moves like Stone Edge, Shadow Claw have higher rate)
         const isHighCritMove = (move.name === '스톤에지' || move.name === '섀도크루' || move.name === '깜짝베기' || move.name === '하이드로스나이프' || move.name === '리프블레이드' || move.name === '크로스촙');
@@ -7935,29 +8085,40 @@
         if ((defender.abilities || []).includes('shell-armor') || (defender.abilities || []).includes('battle-armor')) {
           critChance = 0; // 조가비갑옷 / 전투무장 급소 면역
         }
-        isCrit = Math.random() < critChance;
+        isCrit = (move.name === '얼음숨결') ? true : (Math.random() < critChance);
 
-        // Rank modifiers (Authentic rule: Critical hits ignore negative attack ranks and positive defense ranks!)
-        if (isSpecial) {
-          const effAtkRank = (isCrit && (attackerSlot.rankSpA || 0) < 0) ? 0 : (attackerSlot.rankSpA || 0);
-          if (effAtkRank) atkStat = getPokeStatWithRank(atkStat, effAtkRank);
-        } else {
-          const effAtkRank = (isCrit && (attackerSlot.rankAtk || 0) < 0) ? 0 : (attackerSlot.rankAtk || 0);
-          if (effAtkRank) atkStat = getPokeStatWithRank(atkStat, effAtkRank);
-          // Burn halves physical attack power (unless Facade 객기)
-          if (attackerSlot.status === 'brn' && move.name !== '객기') atkStat = Math.floor(atkStat * 0.5);
+        // Rank modifiers (Authentic rule: Critical hits ignore negative attack ranks and positive defense ranks; Unaware ignores opponent ranks!)
+        if (!defenderHasUnaware) {
+          if (isSpecial) {
+            const effAtkRank = (isCrit && (attackerSlot.rankSpA || 0) < 0) ? 0 : (attackerSlot.rankSpA || 0);
+            if (effAtkRank) atkStat = getPokeStatWithRank(atkStat, effAtkRank);
+          } else {
+            const rawOffRank = isBodyPress ? (attackerSlot.rankDef || 0) : (attackerSlot.rankAtk || 0);
+            const effAtkRank = (isCrit && rawOffRank < 0) ? 0 : rawOffRank;
+            if (effAtkRank) atkStat = getPokeStatWithRank(atkStat, effAtkRank);
+          }
+        }
+        if (!isSpecial) {
+          const hasGuts = (attacker.abilities || []).includes('guts');
+          // Burn halves physical attack power (unless Facade 객기 or Guts 근성)
+          if (attackerSlot.status === 'brn' && move.name !== '객기' && !hasGuts) atkStat = Math.floor(atkStat * 0.5);
+          if (hasGuts && attackerSlot.status) atkStat = Math.floor(atkStat * 1.5);
+          // Slow Start (슬로스타트: 5턴 동안 물리 공격 절반)
+          if (attackerSlot.slowStartTurns && attackerSlot.slowStartTurns > 0) atkStat = Math.floor(atkStat * 0.5);
           // Huge Power / Pure Power (천하장사 / 순수한힘) doubles physical attack
           if ((attacker.abilities || []).includes('huge-power') || (attacker.abilities || []).includes('pure-power')) {
             atkStat = Math.floor(atkStat * 2.0);
           }
         }
 
-        if (targetsPhysicalDef) {
-          const effDefRank = (isCrit && (defenderSlot.rankDef || 0) > 0) ? 0 : (defenderSlot.rankDef || 0);
-          if (effDefRank) defStat = getPokeStatWithRank(defStat, effDefRank);
-        } else {
-          const effDefRank = (isCrit && (defenderSlot.rankSpD || 0) > 0) ? 0 : (defenderSlot.rankSpD || 0);
-          if (effDefRank) defStat = getPokeStatWithRank(defStat, effDefRank);
+        if (!attackerHasUnaware) {
+          if (targetsPhysicalDef) {
+            const effDefRank = (isCrit && (defenderSlot.rankDef || 0) > 0) ? 0 : (defenderSlot.rankDef || 0);
+            if (effDefRank) defStat = getPokeStatWithRank(defStat, effDefRank);
+          } else {
+            const effDefRank = (isCrit && (defenderSlot.rankSpD || 0) > 0) ? 0 : (defenderSlot.rankSpD || 0);
+            if (effDefRank) defStat = getPokeStatWithRank(defStat, effDefRank);
+          }
         }
 
         // Item offensive buffs
@@ -7986,25 +8147,42 @@
         const hasAdaptability = (attacker.abilities || []).includes('adaptability');
         const stab = (!isStruggle && attacker.types.includes(effectiveMoveType)) ? (hasAdaptability ? 2.0 : 1.5) : 1.0;
 
-        // Type Effectiveness (Struggle deals neutral damage; Freeze-Dry hits Water for 2x!)
+        // Type Effectiveness (Struggle deals neutral damage; Freeze-Dry hits Water for 2x; Scrappy 배짱 hits Ghost with Normal/Fighting!)
+        const hasScrappy = (attacker.abilities || []).includes('scrappy');
         if (!isStruggle) {
           defender.types.forEach(defType => {
             if (move.name === '프리즈드라이' && defType === '물') {
               typeMult *= 2.0;
+            } else if (hasScrappy && defType === '고스트' && (effectiveMoveType === '노말' || effectiveMoveType === '격투')) {
+              typeMult *= 1.0;
             } else if (pokeTypeChart[effectiveMoveType] && pokeTypeChart[effectiveMoveType][defType] !== undefined) {
               typeMult *= pokeTypeChart[effectiveMoveType][defType];
             }
           });
         }
 
+        const hasMoldBreaker = (attacker.abilities || []).includes('mold-breaker');
+
         // Levitate & Air Balloon (부유 & 풍선 - 땅타입 공격 무효, 단 틀깨기 Mold Breaker는 부유 무시)
         if (!isStruggle && effectiveMoveType === '땅') {
-          const hasMoldBreaker = (attacker.abilities || []).includes('mold-breaker');
           const hasLevitate = !hasMoldBreaker && (defender.abilities || []).includes('levitate');
           const hasBalloon = defItemNorm === 'air_balloon' && !defenderSlot.itemUsed;
           if (hasLevitate || hasBalloon) {
             typeMult = 0;
           }
+        }
+
+        // Flash Fire (타오르는불꽃 - 불꽃 공격 무효 & 불꽃 위력 1.5배 부스트, Ver. 1.3.0 메가진화 후에도 유지!)
+        if (!isStruggle && effectiveMoveType === '불꽃' && !hasMoldBreaker && (defender.abilities || []).includes('flash-fire')) {
+          typeMult = 0;
+          defenderSlot.flashFireBoost = true;
+          flashFireAbsorbed = true;
+        }
+
+        // Storm Drain (마중물 - 물 공격 무효 & 특수공격 +1랭크)
+        if (!isStruggle && effectiveMoveType === '물' && !hasMoldBreaker && (defender.abilities || []).includes('storm-drain')) {
+          typeMult = 0;
+          stormDrainAbsorbed = true;
         }
 
         // Thick Fat (두꺼운지방 - 불꽃/얼음 데미지 반감)
@@ -8061,9 +8239,31 @@
           auraShieldMult = 0.5;
         }
 
+        // Regulation M-D / Ver. 1.3.0 Abilities & Move Power Modifiers
+        let effectivePower = move.power || 0;
+        if (move.name === '객기' && (attackerSlot.status === 'brn' || attackerSlot.status === 'psn' || attackerSlot.status === 'tox' || attackerSlot.status === 'par')) {
+          effectivePower *= 2; // 객기 상태이상 시 위력 2배 (70 -> 140)
+        }
+        let regMdAbilityMult = 1.0;
+        // Ver. 1.3.0 Toxic Boost (독폭주): 독/맹독 상태 시 물리 기술 위력 2.0배 (기존 1.5배에서 상향!)
+        if (!isSpecial && (attacker.abilities || []).includes('toxic-boost') && (attackerSlot.status === 'psn' || attackerSlot.status === 'tox')) {
+          regMdAbilityMult *= 2.0;
+        }
+        // Ver. 1.3.0 Flash Fire Boost (타오르는불꽃 부스트 상태 - 메가진화 이후에도 유지!)
+        if (!isStruggle && effectiveMoveType === '불꽃' && attackerSlot.flashFireBoost) {
+          regMdAbilityMult *= 1.5;
+        }
+        // Transistor (트랜지스터 - 레지에레키 전기 1.3배) & Dragon's Maw (용의턱 - 레지드래고 드래곤 1.5배)
+        if (!isStruggle && effectiveMoveType === '전기' && (attacker.abilities || []).includes('transistor')) {
+          regMdAbilityMult *= 1.3;
+        }
+        if (!isStruggle && effectiveMoveType === '드래곤' && (attacker.abilities || []).includes('dragons-maw')) {
+          regMdAbilityMult *= 1.5;
+        }
+
         const randomFactor = (Math.floor(Math.random() * 16) + 85) / 100;
-        let baseDmg = Math.floor((((2 * 50 / 5 + 2) * move.power * (atkStat / Math.max(1, defStat))) / 50) + 2);
-        finalDamage = Math.max(1, Math.floor(baseDmg * stab * typeMult * critMult * itemDmgMult * aerilateBoost * sharpnessMult * toughClawsMult * auraShieldMult * gemMult * randomFactor));
+        let baseDmg = Math.floor((((2 * 50 / 5 + 2) * effectivePower * (atkStat / Math.max(1, defStat))) / 50) + 2);
+        finalDamage = Math.max(1, Math.floor(baseDmg * stab * typeMult * critMult * itemDmgMult * aerilateBoost * sharpnessMult * toughClawsMult * auraShieldMult * gemMult * regMdAbilityMult * randomFactor));
         if (typeMult === 0) finalDamage = 0;
       }
 
@@ -8076,13 +8276,37 @@
         return false;
       }
 
+      if (flashFireAbsorbed) {
+        setBattleDialogue(`🔥 <b>[${escapeHtml(defender.name)}]</b>의 특성 <b>「타오르는불꽃」</b> 발동! 불꽃을 흡수하여 불꽃 기술의 위력이 올라갔다!`);
+        await new Promise(r => setTimeout(r, 800));
+        return false;
+      }
+
+      if (stormDrainAbsorbed) {
+        const prevSpA = defenderSlot.rankSpA || 0;
+        defenderSlot.rankSpA = Math.min(6, prevSpA + 1);
+        updateArenaActivePokemonUI();
+        setBattleDialogue(`🌊 <b>[${escapeHtml(defender.name)}]</b>의 특성 <b>「마중물」</b> 발동! 물 공격을 흡수해 특수공격이 상승했다! (+1랭크)`);
+        await new Promise(r => setTimeout(r, 800));
+        if (defenderSlot.rankSpA > prevSpA) {
+          await checkOpponentMirrorHerb(isStreamer ? 'viewers' : 'streamer', { rankSpA: 1 });
+        }
+        return false;
+      }
+
       // ==========================================
       // AUTHENTIC STATUS & BUFF MOVES RESOLUTION
       // ==========================================
       if (isStatusMove) {
+        let statusBoostDeltas = null;
         if (move.name === '도깨비불') {
-          if (defender.types.includes('불꽃')) {
-            setBattleDialogue(`💨 불꽃 타입인 <b>${defender.name}</b>에게는 화상이 통하지 않는다!`);
+          if (defender.types.includes('불꽃') || (defender.abilities || []).includes('flash-fire')) {
+            if ((defender.abilities || []).includes('flash-fire')) {
+              defenderSlot.flashFireBoost = true;
+              setBattleDialogue(`🔥 <b>[${escapeHtml(defender.name)}]</b>의 특성 <b>「타오르는불꽃」</b> 발동! 불꽃 위력이 상승했다!`);
+            } else {
+              setBattleDialogue(`💨 불꽃 타입인 <b>${defender.name}</b>에게는 화상이 통하지 않는다!`);
+            }
           } else if (defenderSlot.status) {
             setBattleDialogue(`💨 <b>${defender.name}</b>은(는) 이미 상태이상에 걸려 있다!`);
           } else {
@@ -8118,35 +8342,42 @@
           setBattleDialogue(`💚 <b>${attacker.name}</b>은(는) 체력을 ${heal} 회복했다!`);
         } else if (move.name === '칼춤') {
           attackerSlot.rankAtk = Math.min(6, (attackerSlot.rankAtk || 0) + 2);
+          statusBoostDeltas = { rankAtk: 2 };
           updateArenaActivePokemonUI();
           setBattleDialogue(`⚔️ <b>${attacker.name}</b>의 공격력이 크게 상승했다! (+2랭크)`);
         } else if (move.name === '철벽') {
           attackerSlot.rankDef = Math.min(6, (attackerSlot.rankDef || 0) + 2);
+          statusBoostDeltas = { rankDef: 2 };
           updateArenaActivePokemonUI();
           setBattleDialogue(`🛡️ <b>${attacker.name}</b>의 방어력이 크게 상승했다! (+2랭크)`);
         } else if (move.name === '록커트') {
           attackerSlot.rankSpe = Math.min(6, (attackerSlot.rankSpe || 0) + 2);
+          statusBoostDeltas = { rankSpe: 2 };
           updateArenaActivePokemonUI();
           setBattleDialogue(`⚡ <b>${attacker.name}</b>의 스피드가 크게 상승했다! (+2랭크)`);
         } else if (move.name === '용의춤') {
           attackerSlot.rankAtk = Math.min(6, (attackerSlot.rankAtk || 0) + 1);
           attackerSlot.rankSpe = Math.min(6, (attackerSlot.rankSpe || 0) + 1);
+          statusBoostDeltas = { rankAtk: 1, rankSpe: 1 };
           updateArenaActivePokemonUI();
           setBattleDialogue(`🐉 <b>${attacker.name}</b>의 공격력과 스피드가 상승했다! (+1랭크)`);
         } else if (move.name === '나비춤') {
           attackerSlot.rankSpA = Math.min(6, (attackerSlot.rankSpA || 0) + 1);
           attackerSlot.rankSpD = Math.min(6, (attackerSlot.rankSpD || 0) + 1);
           attackerSlot.rankSpe = Math.min(6, (attackerSlot.rankSpe || 0) + 1);
+          statusBoostDeltas = { rankSpA: 1, rankSpD: 1, rankSpe: 1 };
           updateArenaActivePokemonUI();
           setBattleDialogue(`🦋 <b>${attacker.name}</b>의 특수공격, 특수방어, 스피드가 상승했다! (+1랭크)`);
         } else if (move.name === '명상') {
           attackerSlot.rankSpA = Math.min(6, (attackerSlot.rankSpA || 0) + 1);
           attackerSlot.rankSpD = Math.min(6, (attackerSlot.rankSpD || 0) + 1);
+          statusBoostDeltas = { rankSpA: 1, rankSpD: 1 };
           updateArenaActivePokemonUI();
           setBattleDialogue(`🧘 <b>${attacker.name}</b>의 특수공격과 특수방어가 상승했다! (+1랭크)`);
         } else if (move.name === '벌크업') {
           attackerSlot.rankAtk = Math.min(6, (attackerSlot.rankAtk || 0) + 1);
           attackerSlot.rankDef = Math.min(6, (attackerSlot.rankDef || 0) + 1);
+          statusBoostDeltas = { rankAtk: 1, rankDef: 1 };
           updateArenaActivePokemonUI();
           setBattleDialogue(`💪 <b>${attacker.name}</b>의 공격력과 방어력이 상승했다! (+1랭크)`);
         } else if (move.name === '스텔스록') {
@@ -8159,6 +8390,7 @@
         } else {
           attackerSlot.rankAtk = Math.min(6, (attackerSlot.rankAtk || 0) + 1);
           attackerSlot.rankSpA = Math.min(6, (attackerSlot.rankSpA || 0) + 1);
+          statusBoostDeltas = { rankAtk: 1, rankSpA: 1 };
           updateArenaActivePokemonUI();
           setBattleDialogue(`✨ <b>${attacker.name}</b>의 랭크가 상승했다!`);
         }
@@ -8172,6 +8404,9 @@
           setBattleDialogue(`🍒 <b>${defender.name}</b>은(는) <b>리샘열매</b>를 먹고 상태이상을 즉시 회복했다!`);
         }
         await new Promise(r => setTimeout(r, 800));
+        if (statusBoostDeltas) {
+          await checkOpponentMirrorHerb(actor, statusBoostDeltas);
+        }
         return false;
       }
 
@@ -8315,15 +8550,36 @@
         updateArenaActivePokemonUI();
         setBattleDialogue(`🔥 <b>${defender.name}</b>의 특성 <b>「열교환」</b> 발동! 공격력이 상승했다! (+1랭크)`);
         await new Promise(r => setTimeout(r, 600));
+        await checkOpponentMirrorHerb(isStreamer ? 'viewers' : 'streamer', { rankAtk: 1 });
+      }
+
+      // Water Compaction (꾸덕꾸덕굳기 - 메가히드런: 물 기술 피격 시 방어 +2랭크)
+      if (finalDamage > 0 && effectiveMoveType === '물' && (defender.abilities || []).includes('water-compaction') && defenderSlot.currentHP > 0) {
+        defenderSlot.rankDef = Math.min(6, (defenderSlot.rankDef || 0) + 2);
+        updateArenaActivePokemonUI();
+        setBattleDialogue(`💧 <b>${escapeHtml(defender.name)}</b>의 특성 <b>「꾸덕꾸덕굳기」</b> 발동! 방어가 크게 상승했다! (+2랭크)`);
+        await new Promise(r => setTimeout(r, 650));
+        await checkOpponentMirrorHerb(isStreamer ? 'viewers' : 'streamer', { rankDef: 2 });
+      }
+
+      // Justified (정의의마음 - 코바르온/테라키온/비리디온: 악 기술 피격 시 공격 +1랭크)
+      if (finalDamage > 0 && effectiveMoveType === '악' && (defender.abilities || []).includes('justified') && defenderSlot.currentHP > 0) {
+        defenderSlot.rankAtk = Math.min(6, (defenderSlot.rankAtk || 0) + 1);
+        updateArenaActivePokemonUI();
+        setBattleDialogue(`⚔️ <b>${escapeHtml(defender.name)}</b>의 특성 <b>「정의의마음」</b> 발동! 공격이 상승했다! (+1랭크)`);
+        await new Promise(r => setTimeout(r, 650));
+        await checkOpponentMirrorHerb(isStreamer ? 'viewers' : 'streamer', { rankAtk: 1 });
       }
 
       if (typeMult >= 2.0 && defItemNorm === 'weakness_policy' && !defenderSlot.itemUsed && defenderSlot.currentHP > 0) {
         defenderSlot.itemUsed = true;
+        defenderSlot.item = 'none';
         defenderSlot.rankAtk = Math.min(6, (defenderSlot.rankAtk || 0) + 2);
         defenderSlot.rankSpA = Math.min(6, (defenderSlot.rankSpA || 0) + 2);
         updateArenaActivePokemonUI();
         setBattleDialogue(`🛡️ <b>${defender.name}</b>은(는) 약점보험이 발동하여 공격/특수공격이 크게 상승했다!`);
         await new Promise(r => setTimeout(r, 800));
+        await checkOpponentMirrorHerb(isStreamer ? 'viewers' : 'streamer', { rankAtk: 2, rankSpA: 2 });
       }
 
       if (defItemNorm === 'sitrus_berry' && !defenderSlot.itemUsed && defenderSlot.currentHP > 0 && defenderSlot.currentHP <= defenderSlot.maxHP * 0.5) {
@@ -8385,9 +8641,9 @@
           setBattleDialogue(`✨ <b>${defender.name}</b>의 특수공격력이 떨어졌다! (-1랭크)`);
           await new Promise(r => setTimeout(r, 600));
         }
-        // Flinch (Covert Cloak 은밀망토 착용 시 부가효과 면역, King's Rock 왕의징표석 10% 추가)
+        // Flinch (Covert Cloak 은밀망토 착용 시 부가효과 면역, King's Rock 왕의징표석 10% 추가; Ver. 1.3.0 스톤샤워 풀죽음 30% -> 20% 조정)
         if (defItemNorm !== 'covert_cloak') {
-          let flinchChance = (move.name === '악의파동') ? 0.2 : ((move.name === '에어슬래시' || move.name === '아이언헤드' || move.name === '스톤샤워' || move.name === '고드름떨구기' || move.name === '사념의박치기') ? 0.3 : 0);
+          let flinchChance = (move.name === '악의파동' || move.name === '스톤샤워') ? 0.2 : ((move.name === '에어슬래시' || move.name === '아이언헤드' || move.name === '고드름떨구기' || move.name === '사념의박치기') ? 0.3 : 0);
           if (flinchChance === 0 && atkItemNorm === 'kings_rock' && finalDamage > 0) flinchChance = 0.1;
           if (flinchChance > 0 && Math.random() < flinchChance) {
             defenderSlot.flinched = true;
@@ -8471,6 +8727,17 @@
           updateArenaHPBars();
           await new Promise(r => setTimeout(r, 800));
           setBattleDialogue(`👻 <b>${defender.name}</b>의 길동무로 인해 <b>${attacker.name}</b>도 함께 쓰러졌다!`);
+        } else if (attackerSlot.currentHP > 0 && (attacker.abilities || []).includes('battle-bond') && !attackerSlot.battleBondTriggered) {
+          // Battle Bond (유대변화 - 개굴닌자: 상대 처치 시 배틀당 1회 공격·특공·스피드 +1랭크)
+          attackerSlot.battleBondTriggered = true;
+          attackerSlot.rankAtk = Math.min(6, (attackerSlot.rankAtk || 0) + 1);
+          attackerSlot.rankSpA = Math.min(6, (attackerSlot.rankSpA || 0) + 1);
+          attackerSlot.rankSpe = Math.min(6, (attackerSlot.rankSpe || 0) + 1);
+          updateArenaActivePokemonUI();
+          await new Promise(r => setTimeout(r, 650));
+          setBattleDialogue(`🌊 <b>[${escapeHtml(attacker.name)}]</b>의 특성 <b>「유대변화」</b> 발동! 공격·특수공격·스피드가 모두 상승했다! (+1랭크)`);
+          await new Promise(r => setTimeout(r, 700));
+          await checkOpponentMirrorHerb(actor, { rankAtk: 1, rankSpA: 1, rankSpe: 1 });
         }
         return true;
       }
@@ -8570,6 +8837,37 @@
             await new Promise(r => setTimeout(r, 800));
             await handleFaintPhase(item.side);
             return;
+          }
+        }
+      }
+
+      // Flame Orb (화염구슬) & Toxic Orb (맹독구슬) end-of-turn activation + Slow Start countdown
+      for (const item of slots) {
+        const sl = item.slot;
+        if (!sl || sl.fainted || sl.currentHP <= 0) continue;
+        const normIt = normalizePokeItemId(sl.item);
+        const abList = (sl.pokemon && sl.pokemon.abilities) ? sl.pokemon.abilities : [];
+        if (!sl.status && normIt === 'flame_orb') {
+          if (!sl.pokemon.types.includes('불꽃') && !abList.includes('thermal-exchange') && !abList.includes('flash-fire')) {
+            sl.status = 'brn';
+            updateArenaActivePokemonUI();
+            setBattleDialogue(`🔥 <b>[${escapeHtml(sl.pokemon.name)}]</b>은(는) <b>화염구슬</b>의 열기로 화상을 입었다!`);
+            await new Promise(r => setTimeout(r, 600));
+          }
+        } else if (!sl.status && normIt === 'toxic_orb') {
+          if (!sl.pokemon.types.includes('독') && !sl.pokemon.types.includes('강철')) {
+            sl.status = 'tox';
+            sl.toxicTurns = 1;
+            updateArenaActivePokemonUI();
+            setBattleDialogue(`☠️ <b>[${escapeHtml(sl.pokemon.name)}]</b>은(는) <b>맹독구슬</b>의 독기로 맹독에 걸렸다!`);
+            await new Promise(r => setTimeout(r, 600));
+          }
+        }
+        if (sl.slowStartTurns && sl.slowStartTurns > 0) {
+          sl.slowStartTurns--;
+          if (sl.slowStartTurns === 0) {
+            setBattleDialogue(`⚡ <b>[${escapeHtml(sl.pokemon.name)}]</b>의 컨디션이 드디어 정상으로 돌아왔다! (슬로스타트 해제)`);
+            await new Promise(r => setTimeout(r, 600));
           }
         }
       }
@@ -8786,6 +9084,8 @@
         await handleFaintPhase('streamer');
         return;
       }
+      await applySwitchInAbilities('streamer');
+      if (!pokeBattleState.active) return;
 
       pokeBattleState.round++;
       pokeBattleState.stats.totalRounds++;
@@ -8952,6 +9252,8 @@
         await handleFaintPhase('viewers');
         return;
       }
+      await applySwitchInAbilities('viewers');
+      if (!pokeBattleState.active) return;
 
       pokeBattleState.round++;
       pokeBattleState.stats.totalRounds++;

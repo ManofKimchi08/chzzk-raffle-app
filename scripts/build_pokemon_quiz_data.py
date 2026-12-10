@@ -83,7 +83,7 @@ for p in pokemons:
     name = p['name']
     types = p.get('types', [])
     stats = p.get('stats', {})
-    sprite_front = p.get('sprite_front', f"/pokemon/{pid}.png")
+    sprite_front = p.get('sprite_front', f"pokemon/{pid}.png").lstrip('/')
     
     spec_info = species_cache.get(pid, {"genus": "", "flavors": []})
     genus = spec_info.get('genus', '')
@@ -102,19 +102,24 @@ for p in pokemons:
     gen = get_generation(pid)
     cry_url = f"https://raw.githubusercontent.com/PokeAPI/cries/main/cries/pokemon/latest/{pid}.ogg"
     
-    # Build aliases
+    # Build aliases (including parenthetical-stripped base species name & chosung for forms)
     aliases = [name, name.replace(' ', ''), chosung]
+    base_species = re.sub(r'\s*\(.*?\)\s*', '', name).strip()
+    if base_species and base_species != name:
+        aliases.append(base_species)
+        aliases.append(base_species.replace(' ', ''))
+        aliases.append(get_chosung(base_species))
     if '메가' in name:
-        base_n = name.replace('메가', '').replace('X', '').replace('Y', '').strip()
+        base_n = name.replace('메가', '').replace('X', '').replace('Y', '').replace('Z', '').strip()
         if base_n and base_n not in aliases:
             aliases.append(base_n)
-            
+
     quiz_pokemons.append({
         "id": pid,
         "code": p.get('code', str(pid)),
         "name": name,
         "chosung": chosung,
-        "aliases": list(set(aliases)),
+        "aliases": sorted(list(set(a for a in aliases if a))),
         "types": types,
         "genus": genus,
         "generation": gen,
