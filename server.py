@@ -2,6 +2,7 @@ import os
 import sys
 import json
 import re
+import time
 import gzip
 import mimetypes
 import urllib.request
@@ -9,6 +10,7 @@ import urllib.error
 import http.server
 import webbrowser
 import threading
+from concurrent.futures import ThreadPoolExecutor
 from urllib.parse import urlparse, parse_qs, quote
 
 # Prevent Windows noconsole stdout/stderr NoneType crashes
@@ -46,6 +48,11 @@ MAX_POST_BODY_BYTES = 65536
 _GZIP_CACHE = {}
 _GZIP_CACHE_LOCK = threading.Lock()
 _GZIP_CACHE_MAX_ENTRIES = 64
+
+_LIVE_PROBE_CACHE = {}
+_LIVE_PROBE_LOCK = threading.Lock()
+_LIVE_PROBE_TTL_SEC = 15.0
+_LIVE_PROBE_MAX_ENTRIES = 256
 
 
 def _sanitize_cookie_value(raw_val, key_name):
@@ -179,13 +186,123 @@ class ChzzkProxyHandler(http.server.SimpleHTTPRequestHandler):
             api_headers['Cookie'] = f"NID_AUT={clean_auth}; NID_SES={clean_ses}"
         return api_headers
 
+    def _cache_live_probe(self, channel_id, info):
+        if not channel_id or not isinstance(info, dict):
+            return
+        now = time.monotonic()
+        with _LIVE_PROBE_LOCK:
+            if len(_LIVE_PROBE_CACHE) >= _LIVE_PROBE_MAX_ENTRIES:
+                expired_keys = [k for k, (exp, _) in _LIVE_PROBE_CACHE.items() if exp <= now]
+                for k in expired_keys:
+                    _LIVE_PROBE_CACHE.pop(k, None)
+                if len(_LIVE_PROBE_CACHE) >= _LIVE_PROBE_MAX_ENTRIES:
+                    _LIVE_PROBE_CACHE.clear()
+            _LIVE_PROBE_CACHE[channel_id] = (now + _LIVE_PROBE_TTL_SEC, dict(info))
+
+    def _get_cached_live_probe(self, channel_id):
+        if not channel_id:
+            return None
+        now = time.monotonic()
+        with _LIVE_PROBE_LOCK:
+            entry = _LIVE_PROBE_CACHE.get(channel_id)
+            if entry and entry[0] > now:
+                return dict(entry[1])
+            if entry:
+                _LIVE_PROBE_CACHE.pop(channel_id, None)
+        return None
+
+    def _probe_channel_live_info(self, channel_id, api_headers, timeout=2.5):
+        default_info = {
+            'isLive': False,
+            'isAdult': False,
+            'lastBroadcastAdult': False,
+            'liveTitle': '',
+            'concurrentUserCount': 0,
+            'liveCategoryValue': '',
+        }
+        if not channel_id:
+            return default_info
+
+        cached = self._get_cached_live_probe(channel_id)
+        if cached is not None:
+            return cached
+
+        poll_url = f"https://api.chzzk.naver.com/polling/v2/channels/{channel_id}/live-status"
+        try:
+            req = urllib.request.Request(poll_url, headers=api_headers)
+            with urllib.request.urlopen(req, timeout=timeout) as resp:
+                poll_data = json.loads(resp.read().decode('utf-8')) or {}
+            content_obj = poll_data.get('content') or {}
+            status_str = str(content_obj.get('status', 'CLOSE') or 'CLOSE').upper()
+            concurrent = int(content_obj.get('concurrentUserCount', 0) or 0)
+            is_live = (
+                status_str in ('OPEN', 'LIVE', 'STARTED')
+                or (status_str != 'CLOSE' and concurrent > 0)
+            )
+            raw_adult = bool(content_obj.get('adult', False))
+            info = {
+                'isLive': is_live,
+                'isAdult': bool(raw_adult and is_live),
+                'lastBroadcastAdult': raw_adult,
+                'liveTitle': str(content_obj.get('liveTitle', '') or ''),
+                'concurrentUserCount': concurrent,
+                'liveCategoryValue': str(content_obj.get('liveCategoryValue', '') or ''),
+            }
+            self._cache_live_probe(channel_id, info)
+            return info
+        except Exception:
+            return default_info
+
+    def _fetch_direct_channel_entry(self, channel_id, api_headers):
+        chan_url = f"https://api.chzzk.naver.com/service/v1/channels/{channel_id}"
+        try:
+            req = urllib.request.Request(chan_url, headers=api_headers)
+            with urllib.request.urlopen(req, timeout=5) as resp:
+                chan_data = json.loads(resp.read().decode('utf-8')) or {}
+            ch = chan_data.get('content') or {}
+            if not ch or not ch.get('channelId'):
+                return None
+            live_info = self._probe_channel_live_info(channel_id, api_headers, timeout=3.0)
+            open_live = bool(ch.get('openLive', False)) or bool(live_info.get('isLive', False))
+            return {
+                'channelId': ch.get('channelId'),
+                'channelName': ch.get('channelName', ''),
+                'channelImageUrl': ch.get('channelImageUrl', ''),
+                'followerCount': int(ch.get('followerCount', 0) or 0),
+                'openLive': open_live,
+                'verifiedMark': bool(ch.get('verifiedMark', False)),
+                'isAdult': bool(live_info.get('lastBroadcastAdult', False)) if open_live else False,
+                'isOfflineAdult': bool(not open_live and live_info.get('lastBroadcastAdult', False)),
+                'liveTitle': live_info.get('liveTitle', ''),
+                'concurrentUserCount': int(live_info.get('concurrentUserCount', 0) or 0),
+                'liveCategoryValue': live_info.get('liveCategoryValue', ''),
+            }
+        except Exception:
+            return None
+
     def _handle_search(self, keyword):
         if not keyword:
             self.send_json({'channels': []})
             return
 
-        search_url = f"https://api.chzzk.naver.com/service/v1/search/channels?keyword={quote(keyword)}&offset=0&size=30"
         api_headers = self._build_api_headers()
+        stripped_kw = keyword.strip()
+        is_direct_query = bool(
+            re.fullmatch(r'[a-fA-F0-9]{32}', stripped_kw)
+            or 'chzzk.naver.com' in stripped_kw.lower()
+        )
+        if is_direct_query:
+            direct_cid = extract_channel_id(stripped_kw)
+            if direct_cid and re.fullmatch(r'[a-fA-F0-9]{32}', direct_cid):
+                direct_entry = self._fetch_direct_channel_entry(direct_cid, api_headers)
+                if direct_entry:
+                    self.send_json({'channels': [direct_entry]})
+                    return
+
+        search_url = (
+            f"https://api.chzzk.naver.com/service/v1/search/channels"
+            f"?keyword={quote(stripped_kw)}&offset=0&size=30&withFirstChannelContent=true"
+        )
         try:
             req = urllib.request.Request(search_url, headers=api_headers)
             with urllib.request.urlopen(req, timeout=8) as resp:
@@ -193,19 +310,83 @@ class ChzzkProxyHandler(http.server.SimpleHTTPRequestHandler):
 
             raw_items = (search_res.get('content') or {}).get('data') or []
             channels = []
+            cids_to_probe = []
+
             for item in raw_items:
                 if not isinstance(item, dict):
                     continue
                 ch = item.get('channel') or {}
-                if ch and ch.get('channelId'):
-                    channels.append({
-                        'channelId': ch.get('channelId'),
-                        'channelName': ch.get('channelName', ''),
-                        'channelImageUrl': ch.get('channelImageUrl', ''),
-                        'followerCount': int(ch.get('followerCount', 0) or 0),
-                        'openLive': bool(ch.get('openLive', False)),
-                        'verifiedMark': bool(ch.get('verifiedMark', False))
+                cid = ch.get('channelId')
+                if not cid:
+                    continue
+
+                open_live = bool(ch.get('openLive', False))
+                embedded_live = ((item.get('content') or {}).get('live')) if isinstance(item.get('content'), dict) else None
+                entry = {
+                    'channelId': cid,
+                    'channelName': ch.get('channelName', ''),
+                    'channelImageUrl': ch.get('channelImageUrl', ''),
+                    'followerCount': int(ch.get('followerCount', 0) or 0),
+                    'openLive': open_live,
+                    'verifiedMark': bool(ch.get('verifiedMark', False)),
+                    'isAdult': False,
+                    'isOfflineAdult': False,
+                    'liveTitle': '',
+                    'concurrentUserCount': 0,
+                    'liveCategoryValue': '',
+                }
+
+                if open_live and isinstance(embedded_live, dict):
+                    is_adult = bool(embedded_live.get('adult', False))
+                    live_title = str(embedded_live.get('liveTitle', '') or '')
+                    concurrent = int(embedded_live.get('concurrentUserCount', 0) or 0)
+                    category_val = str(embedded_live.get('liveCategoryValue', '') or '')
+                    entry['isAdult'] = is_adult
+                    entry['liveTitle'] = live_title
+                    entry['concurrentUserCount'] = concurrent
+                    entry['liveCategoryValue'] = category_val
+                    self._cache_live_probe(cid, {
+                        'isLive': True,
+                        'isAdult': is_adult,
+                        'lastBroadcastAdult': is_adult,
+                        'liveTitle': live_title,
+                        'concurrentUserCount': concurrent,
+                        'liveCategoryValue': category_val,
                     })
+                elif open_live:
+                    cached_info = self._get_cached_live_probe(cid)
+                    if cached_info is not None:
+                        entry['isAdult'] = bool(cached_info.get('lastBroadcastAdult', False))
+                        entry['liveTitle'] = cached_info.get('liveTitle', '')
+                        entry['concurrentUserCount'] = int(cached_info.get('concurrentUserCount', 0) or 0)
+                        entry['liveCategoryValue'] = cached_info.get('liveCategoryValue', '')
+                    else:
+                        cids_to_probe.append(cid)
+
+                channels.append(entry)
+
+            if cids_to_probe:
+                max_workers = min(8, len(cids_to_probe))
+                probe_map = {}
+                with ThreadPoolExecutor(max_workers=max_workers) as executor:
+                    futures = {
+                        executor.submit(self._probe_channel_live_info, cid, api_headers, 2.5): cid
+                        for cid in cids_to_probe
+                    }
+                    for fut, cid in futures.items():
+                        try:
+                            probe_map[cid] = fut.result()
+                        except Exception:
+                            pass
+
+                for entry in channels:
+                    cid = entry['channelId']
+                    if cid in probe_map:
+                        p_info = probe_map[cid]
+                        entry['isAdult'] = bool(p_info.get('lastBroadcastAdult', False))
+                        entry['liveTitle'] = p_info.get('liveTitle', '')
+                        entry['concurrentUserCount'] = int(p_info.get('concurrentUserCount', 0) or 0)
+                        entry['liveCategoryValue'] = p_info.get('liveCategoryValue', '')
 
             channels.sort(key=lambda x: x.get('followerCount', 0), reverse=True)
             self.send_json({'channels': channels})
@@ -242,8 +423,10 @@ class ChzzkProxyHandler(http.server.SimpleHTTPRequestHandler):
             )
             self.send_json({
                 'isLive': is_live,
+                'isAdult': bool(content_obj.get('adult', False)),
                 'status': status_str,
                 'liveTitle': content_obj.get('liveTitle', ''),
+                'liveCategoryValue': content_obj.get('liveCategoryValue', ''),
                 'concurrentUserCount': concurrent,
                 'channelName': channel_obj.get('channelName', ''),
                 'channelImageUrl': channel_obj.get('channelImageUrl', '')
@@ -306,6 +489,7 @@ class ChzzkProxyHandler(http.server.SimpleHTTPRequestHandler):
                 return
 
             chat_cid = content_obj.get('chatChannelId')
+            is_adult_content = bool(content_obj.get('adult', False))
             status_str = str(content_obj.get('status', 'CLOSE') or 'CLOSE').upper()
             concurrent_user_count = int(content_obj.get('concurrentUserCount', 0) or 0)
             open_live = bool(content_obj.get('openLive') or channel_obj.get('openLive'))
@@ -318,6 +502,16 @@ class ChzzkProxyHandler(http.server.SimpleHTTPRequestHandler):
             category = content_obj.get('liveCategoryValue', '')
             open_date = content_obj.get('openDate', '')
             channel_image = channel_obj.get('channelImageUrl', '')
+
+            if is_adult_content and not chat_cid:
+                has_cookies = bool(_sanitize_cookie_value(nid_auth, 'NID_AUT') and _sanitize_cookie_value(nid_ses, 'NID_SES'))
+                err_text = (
+                    '🔞 19세(연령 제한) 방송입니다. 입력된 NID_AUT / NID_SES 쿠키가 만료되었거나 성인 인증되지 않은 계정입니다. 쿠키를 다시 확인해주세요.'
+                    if has_cookies else
+                    '🔞 19세(연령 제한) 방송입니다. 검색 화면 하단의 [🔞 19세(연령 제한) 방송 쿠키 설정]에 성인 인증된 네이버 계정의 NID_AUT와 NID_SES 쿠키를 입력해주세요.'
+                )
+                self.send_json({'error': err_text, 'isAdult': True}, status=403)
+                return
 
             if not chat_cid:
                 try:

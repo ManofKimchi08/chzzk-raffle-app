@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>치지직 대규모 시청자 추첨 & 룰렛 & 포켓몬 배틀 v5.5.0 | Chzzk Mega Raffle & Pokemon Battle</title>
+  <title>치지직 대규모 시청자 추첨 & 룰렛 & 포켓몬 배틀 v5.5.1 | Chzzk Mega Raffle & Pokemon Battle</title>
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="icon" type="image/png" sizes="32x32" href="favicon.png">
   <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
@@ -14,7 +14,7 @@
   <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;700;800&display=swap" rel="stylesheet">
   <script defer src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
-  <link rel="stylesheet" href="css/styles.css?v=5.5.0">
+  <link rel="stylesheet" href="css/styles.css?v=5.5.1">
 </head>
 <body>
   <!-- Ambient Tab Mascot Backgrounds -->
@@ -86,13 +86,21 @@
           <div class="welcome-adult-toggle-wrap">
             <button type="button" class="btn-text-link" onclick="toggleWelcomeAdultSettings()">
               <span>🔞 19세(연령 제한) 방송 쿠키 설정</span>
+              <span id="welcomeAdultCookieBadge" style="font-size: 10px; padding: 2px 6px; border-radius: 4px; background: rgba(255,255,255,0.08); color: var(--text-sub); font-weight: 700;">미설정</span>
               <span id="welcomeAdultToggleIcon">▼</span>
             </button>
           </div>
 
           <div id="welcomeAdultFields" class="welcome-adult-panel" style="display: none;">
-            <div style="font-size: 11.5px; color: #cbd5e1; margin-bottom: 8px;">
-              <strong style="color: #f87171;">성인 인증 안내:</strong> 19세 이상 시청 가능 방송의 경우 성인 인증된 네이버 계정의 쿠키(NID_AUT, NID_SES)가 필요합니다.
+            <div id="welcomePendingAdultBanner" style="display: none; margin-bottom: 10px; padding: 9px 11px; border-radius: 8px; background: rgba(220, 38, 38, 0.18); border: 1px solid rgba(248, 113, 113, 0.45); font-size: 11.5px; color: #fecaca; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;">
+              <span id="welcomePendingAdultText" style="font-weight: 700;">🔞 선택한 19세 방송 연결을 위해 쿠키를 입력해주세요.</span>
+              <button type="button" class="btn btn-primary" style="padding: 5px 12px; font-size: 11.5px; font-weight: 800;" onclick="connectPendingAdultStreamer()">🚀 쿠키 적용 후 바로 연결 ➔</button>
+            </div>
+            <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 11.5px; color: #cbd5e1; margin-bottom: 8px; flex-wrap: wrap;">
+              <div>
+                <strong style="color: #f87171;">성인 인증 안내:</strong> 19세 이상 시청 가능 방송의 경우 성인 인증된 네이버 계정의 쿠키(NID_AUT, NID_SES)가 필요합니다.
+              </div>
+              <button type="button" class="btn-chip btn-chip-secondary" style="font-size: 10px; padding: 3px 8px;" onclick="clearSavedCookies()">쿠키 비우기</button>
             </div>
             <div class="adult-inputs-row">
               <div class="adult-input-group">
@@ -2121,12 +2129,12 @@
 
             <div class="form-group" style="margin-top: 10px; margin-bottom: 8px;">
               <label style="font-size: 11px; font-weight: 700; color: #cbd5e1;">NID_AUT</label>
-              <input type="password" id="nidAuthInput" placeholder="NID_AUT 값 붙여넣기" style="font-size: 12px; padding: 8px 10px; background: rgba(15, 23, 42, 0.9); border: 1px solid var(--border-color); border-radius: 6px; color: #fff; width: 100%;">
+              <input type="password" id="nidAuthInput" placeholder="NID_AUT 값 붙여넣기" oninput="syncAdultCookieInputs('modal')" style="font-size: 12px; padding: 8px 10px; background: rgba(15, 23, 42, 0.9); border: 1px solid var(--border-color); border-radius: 6px; color: #fff; width: 100%;">
             </div>
 
             <div class="form-group" style="margin-bottom: 10px;">
               <label style="font-size: 11px; font-weight: 700; color: #cbd5e1;">NID_SES</label>
-              <input type="password" id="nidSesInput" placeholder="NID_SES 값 붙여넣기" style="font-size: 12px; padding: 8px 10px; background: rgba(15, 23, 42, 0.9); border: 1px solid var(--border-color); border-radius: 6px; color: #fff; width: 100%;">
+              <input type="password" id="nidSesInput" placeholder="NID_SES 값 붙여넣기" oninput="syncAdultCookieInputs('modal')" style="font-size: 12px; padding: 8px 10px; background: rgba(15, 23, 42, 0.9); border: 1px solid var(--border-color); border-radius: 6px; color: #fff; width: 100%;">
             </div>
 
             <div style="display: flex; justify-content: space-between; align-items: center;">
@@ -3227,11 +3235,11 @@
 
   <canvas id="confettiCanvas"></canvas>
 
-  <script src="js/core.js?v=5.5.0"></script>
-  <script src="js/roulette.js?v=5.5.0"></script>
-  <script src="js/poll.js?v=5.5.0"></script>
-  <script src="js/voltorb.js?v=5.5.0"></script>
-  <script src="js/pokebattle.js?v=5.5.0"></script>
-  <script src="js/pokequiz.js?v=5.5.0"></script>
+  <script src="js/core.js?v=5.5.1"></script>
+  <script src="js/roulette.js?v=5.5.1"></script>
+  <script src="js/poll.js?v=5.5.1"></script>
+  <script src="js/voltorb.js?v=5.5.1"></script>
+  <script src="js/pokebattle.js?v=5.5.1"></script>
+  <script src="js/pokequiz.js?v=5.5.1"></script>
 </body>
 </html>

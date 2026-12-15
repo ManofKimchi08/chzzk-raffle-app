@@ -451,6 +451,9 @@
 
     // Recent & Favorite Channels Storage
     const RECENT_CHANNELS_STORAGE_KEY = 'chzzk_recent_channels_v1';
+    let recentChannelsLiveMap = {};
+    let recentChannelsProbePromise = null;
+    let recentChannelsProbeQueued = false;
     function loadRecentChannels() {
       try {
         const raw = localStorage.getItem(RECENT_CHANNELS_STORAGE_KEY);
@@ -502,7 +505,7 @@
       saveRecentChannelsList(filtered);
       renderRecentChannels();
     }
-    function renderRecentChannels() {
+    function renderRecentChannels(skipLiveRefresh = false) {
       const section = document.getElementById('welcomeRecentChannelsSection');
       const container = document.getElementById('welcomeRecentChannelsList');
       if (!section || !container) return;
@@ -516,15 +519,78 @@
       container.innerHTML = list.map(c => {
         const avatarUrl = c.channelImageUrl || 'delibird.png';
         const safeName = escapeHtml(c.channelName || c.channelId);
+        const liveMeta = recentChannelsLiveMap[c.channelId] || null;
+        const isLiveNow = !!(liveMeta && liveMeta.isLive);
+        const isAdultNow = !!(liveMeta && liveMeta.isLive && liveMeta.isAdult);
+        const liveDotHtml = isLiveNow
+          ? '<span class="recent-channel-live-dot" title="현재 생방송 중"></span>'
+          : '';
+        const adultPillHtml = isAdultNow
+          ? '<span class="recent-channel-adult-pill" title="현재 19세 연령 제한 생방송 중">🔞19</span>'
+          : '';
+        const tipSuffix = isAdultNow
+          ? ' (🔴 생방송 중 · 🔞 19세 연령 제한)'
+          : (isLiveNow ? ' (🔴 생방송 중)' : '');
         return `
-          <div class="recent-channel-chip ${c.pinned ? 'pinned' : ''}" onclick="selectSearchStreamer('${escapeJsArg(c.channelId)}', '${escapeJsArg(c.channelName || '')}', '${escapeJsArg(c.channelImageUrl || '')}', false)" title="${safeName} 방송으로 바로 연결">
+          <div class="recent-channel-chip ${c.pinned ? 'pinned' : ''}" style="${isAdultNow ? 'border-color: rgba(248, 113, 113, 0.5);' : ''}" onclick="selectSearchStreamer('${escapeJsArg(c.channelId)}', '${escapeJsArg(c.channelName || '')}', '${escapeJsArg(c.channelImageUrl || '')}', ${isLiveNow}, ${isAdultNow})" title="${safeName} 방송으로 바로 연결${tipSuffix}">
             <img src="${escapeHtml(avatarUrl)}" class="recent-channel-avatar" alt="${safeName}" onerror="this.src='delibird.png'">
+            ${liveDotHtml}
             <span class="recent-channel-name">${safeName}</span>
+            ${adultPillHtml}
             <button type="button" class="recent-channel-pin-btn ${c.pinned ? 'active' : ''}" onclick="togglePinRecentChannel('${escapeJsArg(c.channelId)}', event)" aria-label="채널 즐겨찾기 고정" title="${c.pinned ? '고정 해제' : '즐겨찾기 고정'}">${c.pinned ? '★' : '☆'}</button>
             <button type="button" class="recent-channel-del-btn" onclick="removeRecentChannel('${escapeJsArg(c.channelId)}', event)" aria-label="최근 채널 목록에서 제거" title="목록에서 제거">✕</button>
           </div>
         `;
       }).join('');
+      if (!skipLiveRefresh) {
+        refreshRecentChannelsLiveStatus();
+      }
+    }
+
+    function refreshRecentChannelsLiveStatus() {
+      if (recentChannelsProbePromise) {
+        recentChannelsProbeQueued = true;
+        return recentChannelsProbePromise;
+      }
+      const runProbe = async () => {
+        const list = loadRecentChannels();
+        if (!list.length) return;
+        let changed = false;
+        await Promise.allSettled(list.map(async (c) => {
+          if (!c || !c.channelId) return;
+          const res = await fetch(`/api/chzzk/live-status?channelId=${encodeURIComponent(c.channelId)}`);
+          if (!res.ok) return;
+          const data = await res.json();
+          if (data && !data.error) {
+            const nextInfo = {
+              isLive: !!data.isLive,
+              isAdult: !!data.isAdult,
+              liveTitle: data.liveTitle || '',
+              concurrentUserCount: data.concurrentUserCount || 0
+            };
+            const prev = recentChannelsLiveMap[c.channelId];
+            if (!prev || prev.isLive !== nextInfo.isLive || prev.isAdult !== nextInfo.isAdult) {
+              changed = true;
+            }
+            recentChannelsLiveMap[c.channelId] = nextInfo;
+          }
+        }));
+        if (changed) {
+          renderRecentChannels(true);
+        }
+      };
+      recentChannelsProbePromise = (async () => {
+        try {
+          do {
+            recentChannelsProbeQueued = false;
+            await runProbe();
+          } while (recentChannelsProbeQueued);
+        } catch (e) {
+        } finally {
+          recentChannelsProbePromise = null;
+        }
+      })();
+      return recentChannelsProbePromise;
     }
 
     function getStreamerName() {
@@ -694,6 +760,7 @@
 
     // Live Broadcast State & Elements
     let isChannelLive = false;
+    let isChannelAdult = false;
     let currentLiveTitle = '';
     let currentViewerCount = 0;
     let currentCategory = '';
@@ -987,7 +1054,7 @@
       ];
     }
 
-    function updateLiveStatusUI(isLive, channelName, liveTitle, viewerCount, channelImage) {
+    function updateLiveStatusUI(isLive, channelName, liveTitle, viewerCount, channelImage, isAdult) {
       if (isLive !== undefined && isLive !== null) {
         if (isLive) {
           offlinePollCount = 0;
@@ -1005,12 +1072,17 @@
           }
         }
       }
+      if (isAdult !== undefined && isAdult !== null) {
+        isChannelAdult = !!isAdult;
+      }
       if (channelName) currentChannelName = channelName;
       if (liveTitle !== undefined) currentLiveTitle = liveTitle;
       if (viewerCount !== undefined) currentViewerCount = viewerCount;
       if (channelImage !== undefined && channelImage !== null) currentChannelImageUrl = channelImage;
 
       updateStreamerProfileUI();
+
+      const liveLabelHtml = (isChannelLive && isChannelAdult) ? '🔴 LIVE · 🔞 19' : '🔴 LIVE';
 
       if (isConnected) {
         statusLiveBadge.style.display = 'inline-flex';
@@ -1019,10 +1091,10 @@
 
         if (isChannelLive) {
           statusLiveBadge.className = 'live-badge-pill live';
-          statusLiveBadge.innerHTML = '🔴 LIVE';
+          statusLiveBadge.innerHTML = liveLabelHtml;
           if (drawerLiveBadge) {
             drawerLiveBadge.className = 'live-badge-pill live';
-            drawerLiveBadge.innerHTML = '🔴 LIVE';
+            drawerLiveBadge.innerHTML = liveLabelHtml;
           }
           statusText.innerText = currentChannelName;
           statusViewerInfo.innerText = `(👀 ${currentViewerCount.toLocaleString()}명)`;
@@ -1054,7 +1126,7 @@
           }
           if (isChannelLive) {
             modalLiveBadge.className = 'live-badge-pill live';
-            modalLiveBadge.innerHTML = '🔴 생방송 중';
+            modalLiveBadge.innerHTML = isChannelAdult ? '🔴 생방송 중 · 🔞 19세' : '🔴 생방송 중';
             modalViewerCount.innerText = `👀 시청자 ${currentViewerCount.toLocaleString()}명`;
             modalLiveTitle.innerText = currentLiveTitle || '치지직 라이브';
           } else {
@@ -1074,7 +1146,7 @@
       const dockedLive = document.getElementById('dockedChatLivePill');
       if (dockedLive) {
         dockedLive.className = (isConnected && isChannelLive) ? 'live-badge-pill live' : 'live-badge-pill offline';
-        dockedLive.innerHTML = (isConnected && isChannelLive) ? '🔴 LIVE' : '⚪ OFFLINE';
+        dockedLive.innerHTML = (isConnected && isChannelLive) ? liveLabelHtml : '⚪ OFFLINE';
       }
     }
 
@@ -1102,14 +1174,15 @@
         disconnectBtn.style.display = currentChannelId ? 'inline-flex' : 'none';
         statusText.innerText = currentChannelName ? `${currentChannelName} (재접속 중...)` : text;
         if (isChannelLive) {
+          const connectingLiveLabel = isChannelAdult ? '🔴 LIVE · 🔞 19' : '🔴 LIVE';
           statusLiveBadge.style.display = 'inline-flex';
           statusLiveBadge.className = 'live-badge-pill live';
-          statusLiveBadge.innerHTML = '🔴 LIVE';
+          statusLiveBadge.innerHTML = connectingLiveLabel;
           statusViewerInfo.style.display = 'inline';
           const dockedLive = document.getElementById('dockedChatLivePill');
           if (dockedLive) {
             dockedLive.className = 'live-badge-pill live';
-            dockedLive.innerHTML = '🔴 LIVE';
+            dockedLive.innerHTML = connectingLiveLabel;
           }
         } else {
           statusLiveBadge.style.display = 'none';
@@ -1126,11 +1199,12 @@
         if (drawerLiveBadge) drawerLiveBadge.style.display = 'none';
         currentChannelImageUrl = '';
         isChannelLive = false;
+        isChannelAdult = false;
         offlinePollCount = 0;
         currentLiveTitle = '';
         currentViewerCount = 0;
         updateStreamerProfileUI();
-        updateLiveStatusUI(false, '', '', 0, '');
+        updateLiveStatusUI(false, '', '', 0, '', false);
       }
     }
 
@@ -1153,17 +1227,47 @@
 
     function updateAdultCookieBadge() {
       const badge = document.getElementById('adultCookieStatusBadge');
-      const nidAuth = (document.getElementById('nidAuthInput')?.value || '').trim();
-      const nidSes = (document.getElementById('nidSesInput')?.value || '').trim();
-      if (!badge) return;
-      if (nidAuth && nidSes) {
-        badge.style.background = 'rgba(0, 255, 163, 0.2)';
-        badge.style.color = 'var(--chzzk-green)';
-        badge.innerText = '✓ 쿠키 설정됨';
-      } else {
-        badge.style.background = 'rgba(255,255,255,0.1)';
-        badge.style.color = 'var(--text-sub)';
-        badge.innerText = '선택사항';
+      const welcomeBadge = document.getElementById('welcomeAdultCookieBadge');
+      const nidAuth = (
+        document.getElementById('welcomeNidAuthInput')?.value
+        || document.getElementById('nidAuthInput')?.value
+        || document.getElementById('quickNidAuthInput')?.value
+        || ''
+      ).trim();
+      const nidSes = (
+        document.getElementById('welcomeNidSesInput')?.value
+        || document.getElementById('nidSesInput')?.value
+        || document.getElementById('quickNidSesInput')?.value
+        || ''
+      ).trim();
+      const isReady = Boolean(nidAuth && nidSes);
+      if (badge) {
+        if (isReady) {
+          badge.style.background = 'rgba(0, 255, 163, 0.2)';
+          badge.style.color = 'var(--chzzk-green)';
+          badge.innerText = '✓ 쿠키 설정됨';
+        } else {
+          badge.style.background = 'rgba(255,255,255,0.1)';
+          badge.style.color = 'var(--text-sub)';
+          badge.innerText = '선택사항';
+        }
+      }
+      if (welcomeBadge) {
+        if (isReady) {
+          welcomeBadge.style.background = 'rgba(0, 255, 163, 0.2)';
+          welcomeBadge.style.color = 'var(--chzzk-green)';
+          welcomeBadge.innerText = '✓ 쿠키 설정됨';
+        } else {
+          welcomeBadge.style.background = 'rgba(255,255,255,0.08)';
+          welcomeBadge.style.color = 'var(--text-sub)';
+          welcomeBadge.innerText = '미설정';
+        }
+      }
+      if (Array.isArray(lastWelcomeSearchChannels) && lastWelcomeSearchChannels.length > 0) {
+        const resBox = document.getElementById('welcomeSearchResultsBox');
+        if (resBox && resBox.style.display !== 'none') {
+          renderWelcomeSearchCards(lastWelcomeSearchChannels, lastWelcomeDirectCardHtml);
+        }
       }
     }
 
@@ -1213,6 +1317,9 @@
     // =========================================================
     let searchDebounceTimer = null;
     let welcomeSearchAbortController = null;
+    let lastWelcomeSearchChannels = [];
+    let lastWelcomeDirectCardHtml = '';
+    let pendingAdultStreamer = null;
 
     function handleWelcomeSearchInput(val) {
       const clearBtn = document.getElementById('welcomeClearSearchBtn');
@@ -1250,6 +1357,8 @@
       if (clearBtn) clearBtn.style.display = 'none';
       const resBox = document.getElementById('welcomeSearchResultsBox');
       if (resBox) resBox.style.display = 'none';
+      lastWelcomeSearchChannels = [];
+      lastWelcomeDirectCardHtml = '';
     }
 
     function quickSearchStreamer(streamerName) {
@@ -1289,6 +1398,101 @@
       return Number(num).toLocaleString() + '명';
     }
 
+    function renderWelcomeSearchCards(channels, directCardHtml = '') {
+      const listContainer = document.getElementById('welcomeSearchResultsList');
+      const countText = document.getElementById('searchResultCountText');
+      const { nidAuth, nidSes } = getCurrentAdultCredentials();
+      const hasAdultCookies = Boolean(nidAuth && nidSes);
+
+      const liveCount = channels.filter(c => !!c.openLive).length;
+      const adultCount = channels.filter(c => !!(c.isAdult || c.isOfflineAdult)).length;
+
+      if (countText) {
+        let countHtml = `검색 결과 <b>${channels.length}</b>건`;
+        if (liveCount > 0) {
+          countHtml += ` · <span style="color: #f87171; font-weight: 700;">🔴 생방송 ${liveCount}</span>`;
+        }
+        if (adultCount > 0) {
+          countHtml += ` · <span style="color: #fecaca; background: rgba(220, 38, 38, 0.28); border: 1px solid rgba(248, 113, 113, 0.6); padding: 1px 6px; border-radius: 999px; font-size: 10.5px; font-weight: 800;">🔞 19세 ${adultCount}</span>`;
+        }
+        countText.innerHTML = countHtml;
+      }
+
+      let html = directCardHtml;
+      channels.forEach(c => {
+        const avatarUrl = c.channelImageUrl || 'delibird.png';
+        const isAdultLive = !!c.isAdult;
+        const isAdultOffline = !c.openLive && !!c.isOfflineAdult;
+        const requiresAdultAuth = isAdultLive || isAdultOffline;
+
+        const liveBadge = c.openLive
+          ? '<span class="live-badge-pill live" style="font-size: 10px; padding: 2px 6px;">🔴 LIVE</span>'
+          : '<span class="live-badge-pill offline" style="font-size: 10px; padding: 2px 6px;">⚪ OFFLINE</span>';
+        const adultBadge = isAdultLive
+          ? '<span class="live-badge-pill adult" style="font-size: 10px; padding: 2px 7px;" title="현재 19세 연령 제한 생방송 중 (성인 인증 네이버 쿠키 필요)">🔞 19세</span>'
+          : (isAdultOffline
+              ? '<span class="live-badge-pill adult" style="font-size: 10px; padding: 2px 7px; opacity: 0.85;" title="최근 방송이 19세 연령 제한으로 설정된 채널">🔞 최근 19세</span>'
+              : '');
+        const verifiedBadge = c.verifiedMark
+          ? '<span style="background: var(--chzzk-green); color: #000; font-size: 9px; font-weight: 900; border-radius: 50%; width: 14px; height: 14px; display: inline-flex; align-items: center; justify-content: center;" title="치지직 인증 채널">✓</span>'
+          : '';
+        const followerStr = formatFollowerCount(c.followerCount);
+        const rawName = c.channelName || '치지직 스트리머';
+        const safeName = escapeHtml(rawName);
+        const safeId = escapeHtml(c.channelId || '');
+
+        let liveTitleHtml = '';
+        if (c.openLive && (c.liveTitle || c.liveCategoryValue)) {
+          const catPrefix = c.liveCategoryValue ? `[${escapeHtml(c.liveCategoryValue)}] ` : '';
+          const safeTitle = escapeHtml(c.liveTitle || '생방송 진행 중');
+          liveTitleHtml = `<div class="streamer-card-live-title" title="${catPrefix}${safeTitle}">${catPrefix}${safeTitle}</div>`;
+        }
+
+        const viewerMetaHtml = (c.openLive && Number(c.concurrentUserCount) > 0)
+          ? `<span style="color: #e2e8f0;">👀 시청자 <b>${Number(c.concurrentUserCount).toLocaleString()}명</b></span>`
+          : '';
+        const adultMetaHtml = requiresAdultAuth
+          ? (hasAdultCookies
+              ? '<span style="color: var(--chzzk-green); font-weight: 700;">🔑 성인 쿠키 준비됨</span>'
+              : '<span style="color: #fca5a5; font-weight: 700;">🔒 성인 쿠키 필요</span>')
+          : `<span style="color: rgba(255,255,255,0.3); font-size: 10px;">ID: ${safeId.substring(0, 10)}...</span>`;
+
+        const connectBtnHtml = (requiresAdultAuth && !hasAdultCookies)
+          ? `<button type="button" class="btn btn-secondary streamer-card-connect-btn" style="border-color: rgba(248, 113, 113, 0.6); color: #fecaca; background: rgba(220, 38, 38, 0.2);" title="성인 인증 쿠키(NID_AUT, NID_SES) 입력 후 연결">
+               <span>🔞 쿠키 설정</span>
+             </button>`
+          : `<button type="button" class="btn btn-primary streamer-card-connect-btn">
+               <span>연결 ➔</span>
+             </button>`;
+
+        html += `
+          <div class="streamer-search-card ${requiresAdultAuth ? 'is-adult' : ''}" onclick="selectSearchStreamer('${escapeJsArg(c.channelId)}', '${escapeJsArg(rawName)}', '${escapeJsArg(c.channelImageUrl || '')}', ${!!c.openLive}, ${requiresAdultAuth})">
+            <div class="streamer-avatar-wrap">
+              <img src="${escapeHtml(avatarUrl)}" class="streamer-card-avatar" alt="${safeName}" onerror="this.src='delibird.png'">
+              ${requiresAdultAuth ? '<span class="streamer-adult-corner-badge" title="19세 연령 제한 방송">19</span>' : ''}
+            </div>
+            <div class="streamer-card-info">
+              <div class="streamer-card-name-row">
+                <span class="streamer-card-name">${safeName}</span>
+                ${verifiedBadge}
+                ${liveBadge}
+                ${adultBadge}
+              </div>
+              ${liveTitleHtml}
+              <div class="streamer-card-meta">
+                <span>👥 팔로워 <b>${followerStr}</b></span>
+                ${viewerMetaHtml}
+                ${adultMetaHtml}
+              </div>
+            </div>
+            ${connectBtnHtml}
+          </div>
+        `;
+      });
+
+      if (listContainer) listContainer.innerHTML = html;
+    }
+
     async function executeWelcomeSearch(isLiveInput = false) {
       if (searchDebounceTimer) {
         clearTimeout(searchDebounceTimer);
@@ -1303,6 +1507,8 @@
         }
         const resBox = document.getElementById('welcomeSearchResultsBox');
         if (resBox) resBox.style.display = 'none';
+        lastWelcomeSearchChannels = [];
+        lastWelcomeDirectCardHtml = '';
         return;
       }
 
@@ -1325,30 +1531,12 @@
       if (btnIcon) btnIcon.innerText = '⏳';
       if (resBox) resBox.style.display = 'flex';
       if (listContainer && (!listContainer.children.length || !isLiveInput)) {
-        listContainer.innerHTML = '<div style="text-align: center; padding: 24px; color: var(--text-sub);"><div class="spinner" style="margin: 0 auto 10px; width: 24px; height: 24px;"></div>채널을 검색하고 팔로워 순으로 정렬하는 중...</div>';
+        listContainer.innerHTML = '<div style="text-align: center; padding: 24px; color: var(--text-sub);"><div class="spinner" style="margin: 0 auto 10px; width: 24px; height: 24px;"></div>채널 및 생방송 연령 제한(19세) 상태를 확인하는 중...</div>';
       }
 
       try {
         let channels = [];
         let directCardHtml = '';
-        if (isDirectIdOrUrl) {
-          directCardHtml = `
-            <div class="streamer-search-card" style="border: 1.5px solid var(--chzzk-green); background: rgba(0, 255, 163, 0.08);" onclick="selectSearchStreamer('${escapeJsArg(directChannelId)}', '입력한 방송', '', false)">
-              <div style="font-size: 26px; width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; background: rgba(0,255,163,0.15); border-radius: 50%;">📡</div>
-              <div class="streamer-card-info">
-                <div class="streamer-card-name-row">
-                  <span class="streamer-card-name" style="color: var(--chzzk-green);">입력한 주소/ID로 즉시 연결</span>
-                </div>
-                <div class="streamer-card-meta">
-                  <span>채널 ID: <b>${escapeHtml(directChannelId)}</b></span>
-                </div>
-              </div>
-              <button type="button" class="btn btn-primary streamer-card-connect-btn">
-                <span>즉시 연결 ➔</span>
-              </button>
-            </div>
-          `;
-        }
 
         // Try local server proxy first
         try {
@@ -1367,19 +1555,24 @@
         // Direct Chzzk API fallback
         if (channels.length === 0 && !isDirectIdOrUrl) {
           try {
-            const directRes = await fetch(`https://api.chzzk.naver.com/service/v1/search/channels?keyword=${encodeURIComponent(query)}&offset=0&size=20`, { signal: searchSignal });
+            const directRes = await fetch(`https://api.chzzk.naver.com/service/v1/search/channels?keyword=${encodeURIComponent(query)}&offset=0&size=20&withFirstChannelContent=true`, { signal: searchSignal });
             if (directRes.ok) {
               const directData = await directRes.json();
               const rawData = directData?.content?.data || [];
               channels = rawData.map(item => {
                 const ch = item.channel || {};
+                const lv = item?.content?.live || {};
                 return {
                   channelId: ch.channelId,
                   channelName: ch.channelName || '',
                   channelImageUrl: ch.channelImageUrl || '',
                   followerCount: ch.followerCount || 0,
                   openLive: !!ch.openLive,
-                  verifiedMark: !!ch.verifiedMark
+                  verifiedMark: !!ch.verifiedMark,
+                  isAdult: !!(ch.openLive && lv.adult),
+                  liveTitle: lv.liveTitle || '',
+                  concurrentUserCount: lv.concurrentUserCount || 0,
+                  liveCategoryValue: lv.liveCategoryValue || ''
                 };
               });
             }
@@ -1391,14 +1584,34 @@
 
         if (searchSignal.aborted) return;
 
-        // Sort by followerCount descending as requested!
-        channels.sort((a, b) => (b.followerCount || 0) - (a.followerCount || 0));
-
-        if (countText) {
-          countText.innerText = `검색 결과 ${channels.length}건`;
+        // Show fallback direct-ID card only if server could not resolve channel metadata
+        const hasResolvedDirect = isDirectIdOrUrl && channels.some(c => (c.channelId || '').toLowerCase() === directChannelId.toLowerCase());
+        if (isDirectIdOrUrl && !hasResolvedDirect) {
+          directCardHtml = `
+            <div class="streamer-search-card" style="border: 1.5px solid var(--chzzk-green); background: rgba(0, 255, 163, 0.08);" onclick="selectSearchStreamer('${escapeJsArg(directChannelId)}', '입력한 방송', '', false, false)">
+              <div style="font-size: 26px; width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; background: rgba(0,255,163,0.15); border-radius: 50%;">📡</div>
+              <div class="streamer-card-info">
+                <div class="streamer-card-name-row">
+                  <span class="streamer-card-name" style="color: var(--chzzk-green);">입력한 주소/ID로 즉시 연결</span>
+                </div>
+                <div class="streamer-card-meta">
+                  <span>채널 ID: <b>${escapeHtml(directChannelId)}</b></span>
+                </div>
+              </div>
+              <button type="button" class="btn btn-primary streamer-card-connect-btn">
+                <span>즉시 연결 ➔</span>
+              </button>
+            </div>
+          `;
         }
 
+        // Sort by followerCount descending as requested!
+        channels.sort((a, b) => (b.followerCount || 0) - (a.followerCount || 0));
+        lastWelcomeSearchChannels = channels;
+        lastWelcomeDirectCardHtml = directCardHtml;
+
         if (channels.length === 0 && !directCardHtml) {
+          if (countText) countText.innerText = '검색 결과 0건';
           if (listContainer) {
             listContainer.innerHTML = `
               <div style="text-align: center; padding: 24px; color: var(--text-sub); line-height: 1.6;">
@@ -1411,42 +1624,7 @@
           return;
         }
 
-        let html = directCardHtml;
-        channels.forEach(c => {
-          const avatarUrl = c.channelImageUrl || 'delibird.png';
-          const liveBadge = c.openLive
-            ? '<span class="live-badge-pill live" style="font-size: 10px; padding: 2px 6px;">🔴 LIVE</span>'
-            : '<span class="live-badge-pill offline" style="font-size: 10px; padding: 2px 6px;">⚪ OFFLINE</span>';
-          const verifiedBadge = c.verifiedMark
-            ? '<span style="background: var(--chzzk-green); color: #000; font-size: 9px; font-weight: 900; border-radius: 50%; width: 14px; height: 14px; display: inline-flex; align-items: center; justify-content: center;" title="치지직 인증 채널">✓</span>'
-            : '';
-          const followerStr = formatFollowerCount(c.followerCount);
-          const rawName = c.channelName || '치지직 스트리머';
-          const safeName = escapeHtml(rawName);
-          const safeId = escapeHtml(c.channelId);
-
-          html += `
-            <div class="streamer-search-card" onclick="selectSearchStreamer('${escapeJsArg(c.channelId)}', '${escapeJsArg(rawName)}', '${escapeJsArg(c.channelImageUrl || '')}', ${!!c.openLive})">
-              <img src="${escapeHtml(avatarUrl)}" class="streamer-card-avatar" alt="${safeName}" onerror="this.src='delibird.png'">
-              <div class="streamer-card-info">
-                <div class="streamer-card-name-row">
-                  <span class="streamer-card-name">${safeName}</span>
-                  ${verifiedBadge}
-                  ${liveBadge}
-                </div>
-                <div class="streamer-card-meta">
-                  <span>👥 팔로워 <b>${followerStr}</b></span>
-                  <span style="color: rgba(255,255,255,0.3); font-size: 10px;">ID: ${safeId.substring(0, 10)}...</span>
-                </div>
-              </div>
-              <button type="button" class="btn btn-primary streamer-card-connect-btn">
-                <span>연결 ➔</span>
-              </button>
-            </div>
-          `;
-        });
-
-        if (listContainer) listContainer.innerHTML = html;
+        renderWelcomeSearchCards(channels, directCardHtml);
 
       } catch (err) {
         if (err && err.name === 'AbortError') return;
@@ -1460,11 +1638,59 @@
       }
     }
 
-    function selectSearchStreamer(channelId, channelName, avatarUrl, isLive) {
+    function connectPendingAdultStreamer() {
+      if (!pendingAdultStreamer || !pendingAdultStreamer.channelId) return;
+      const { nidAuth, nidSes } = getCurrentAdultCredentials();
+      if (!nidAuth || !nidSes) {
+        showAppAlert('성인 인증된 네이버 계정의 NID_AUT와 NID_SES 쿠키 값을 모두 입력해주세요.', '🔞 쿠키 입력 확인');
+        document.getElementById('welcomeNidAuthInput')?.focus();
+        return;
+      }
+      const target = pendingAdultStreamer;
+      pendingAdultStreamer = null;
+      const banner = document.getElementById('welcomePendingAdultBanner');
+      if (banner) banner.style.display = 'none';
+      selectSearchStreamer(target.channelId, target.channelName, target.avatarUrl, target.isLive, false);
+    }
+
+    function selectSearchStreamer(channelId, channelName, avatarUrl, isLive, isAdult = false) {
+      if (isAdult) {
+        const { nidAuth, nidSes } = getCurrentAdultCredentials();
+        if (!nidAuth || !nidSes) {
+          pendingAdultStreamer = {
+            channelId,
+            channelName: channelName || '선택한 방송',
+            avatarUrl: avatarUrl || '',
+            isLive: !!isLive
+          };
+          const fields = document.getElementById('welcomeAdultFields');
+          if (fields && fields.style.display === 'none') {
+            toggleWelcomeAdultSettings();
+          }
+          const banner = document.getElementById('welcomePendingAdultBanner');
+          const bannerText = document.getElementById('welcomePendingAdultText');
+          if (bannerText) {
+            bannerText.innerText = `🔞 '${pendingAdultStreamer.channelName}' 방송은 19세 연령 제한 방송입니다. 쿠키 입력 후 우측 버튼을 눌러주세요.`;
+          }
+          if (banner) banner.style.display = 'flex';
+          setTimeout(() => {
+            fields?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            document.getElementById('welcomeNidAuthInput')?.focus();
+          }, 60);
+          showToast(`🔞 '${pendingAdultStreamer.channelName}' 방송은 19세 연령 제한 방송입니다. 쿠키를 먼저 입력해주세요.`, '🔑');
+          return;
+        }
+      }
+
+      pendingAdultStreamer = null;
+      const banner = document.getElementById('welcomePendingAdultBanner');
+      if (banner) banner.style.display = 'none';
+
       currentChannelId = channelId;
       if (channelName && channelName !== '입력한 방송') currentChannelName = channelName;
       if (avatarUrl) currentChannelImageUrl = avatarUrl;
       if (isLive !== undefined && isLive !== null) isChannelLive = !!isLive;
+      isChannelAdult = !!isAdult;
       const mInput = document.getElementById('channelInput');
       const qInput = document.getElementById('quickChannelInput');
       if (mInput) mInput.value = channelId;
@@ -1739,6 +1965,7 @@
         currentAccessToken = data.accessToken;
         currentChannelImageUrl = data.channelImageUrl || '';
         isChannelLive = !!data.isLive;
+        isChannelAdult = !!data.isAdult;
         currentLiveTitle = data.liveTitle || '';
         currentViewerCount = data.concurrentUserCount || 0;
         currentCategory = data.categoryType || data.liveCategoryValue || '종합게임';
@@ -1929,7 +2156,7 @@
           });
           const data = await res.json();
           if (data && !data.error) {
-            updateLiveStatusUI(data.isLive, data.channelName, data.liveTitle, data.concurrentUserCount, data.channelImageUrl);
+            updateLiveStatusUI(data.isLive, data.channelName, data.liveTitle, data.concurrentUserCount, data.channelImageUrl, data.isAdult);
           }
         } catch (e) {}
       };

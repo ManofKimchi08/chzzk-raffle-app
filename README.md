@@ -1,7 +1,7 @@
-# 🎮 치지직 대규모 시청자 추첨 & 룰렛 & 실시간 투표 & 포켓몬 배틀/퀴즈 쇼 플랫폼 (Chzzk Interactive Hub) v5.5.0
+# 🎮 치지직 대규모 시청자 추첨 & 룰렛 & 실시간 투표 & 포켓몬 배틀/퀴즈 쇼 플랫폼 (Chzzk Interactive Hub) v5.5.1
 
 ![Chzzk WebSocket Live](https://img.shields.io/badge/Chzzk-WebSocket%20Live-00ffa3?style=for-the-badge&logo=naver)
-![Version](https://img.shields.io/badge/Release-v5.5.0-purple?style=for-the-badge)
+![Version](https://img.shields.io/badge/Release-v5.5.1-purple?style=for-the-badge)
 ![Python](https://img.shields.io/badge/Python-3.9+-3776AB?style=for-the-badge&logo=python&logoColor=white)
 ![HTML5 Canvas](https://img.shields.io/badge/HTML5-Canvas%20%26%20Audio-E34F26?style=for-the-badge&logo=html5&logoColor=white)
 ![License](https://img.shields.io/badge/License-MIT-blue?style=for-the-badge)
@@ -18,7 +18,7 @@
 | :--- | :--- | :--- |
 | **01. 제품 요구사항 정의서 (PRD)** | 프로젝트 개요, 타겟 사용자, 7대 핵심 기능 요구사항, 비목표 및 품질 목표 | [📄 PRD 바로가기](docs/01_chzzk_interactive_hub_prd_ko.md) |
 | **02. 아키텍처 및 실시간 프로토콜 명세서** | Python 로컬 프록시, 치지직 REST API, 웹소켓 패킷(CMD 100/10000/93101), 상태 머신 | [🏗️ 아키텍처 바로가기](docs/02_architecture_and_protocol_design_ko.md) |
-| **03. 온보딩 시작 화면 및 검색 엔진 설계서** | Welcome 화면 UI, 실시간 타이핑 디바운스(250ms), 팔로워 순 정렬 알고리즘, 뷰 전환 흐름 | [🔍 검색 설계서 바로가기](docs/03_welcome_onboarding_and_search_design_ko.md) |
+| **03. 온보딩 시작 화면 및 검색 엔진 설계서** | Welcome 화면 UI, 실시간 타이핑 디바운스(250ms), 팔로워 순 정렬, 19세 연령 제한 실시간 판별 및 쿠키 연동 | [🔍 검색 설계서 바로가기](docs/03_welcome_onboarding_and_search_design_ko.md) |
 | **04. 도킹 실시간 채팅 사이드바 및 미러링 명세서** | 2열 분할 레이아웃, 구독자/치즈 필터, 피드 내 실시간 검색, 스마트 스크롤 락, 팝아웃 창 연동 | [💬 채팅창 명세 바로가기](docs/04_realtime_chat_sidebar_and_mirror_ko.md) |
 | **05. 포켓몬 배틀 & 퀴즈 쇼 엔진 명세서** | 284마리 포켓몬 데이터(레귤레이션 M-D), 진영 대항전, 데미지/상성 공식, 메가진화, 4대 퀴즈, 블라인드 투표 | [🎮 게임 엔진 바로가기](docs/05_pokemon_battle_and_quiz_engine_ko.md) |
 | **06. 빌드, 패키징 및 배포 가이드** | Windows 단일 실행 파일(`치지직추첨기.exe`) PyInstaller 빌드, 프로세스 락 해제, 소스 실행 | [📦 빌드 가이드 바로가기](docs/06_build_and_packaging_guide_ko.md) |
@@ -33,6 +33,13 @@
 | **15. v5.4.0 릴리즈 노트** | 모듈 아키텍처 분리, 보안·공정성·웹소켓 하드닝, 비동기 모달/세션 복구/OBS 크로마키/전역 음소거, rAF 배치 렌더링 & Gzip 캐싱 | [🚀 v5.4.0 릴리즈 노트 바로가기](docs/15_release_notes_v5.4.0_ko.md) |
 | **16. v5.4.1 릴리즈 노트** | 전 모듈 정밀 코드 리뷰 및 재검수 패치 (퀴즈 스피드 판정·리전폼 마스킹, 배틀 스텔스록/돌격조끼/타이머 가드, 룰렛·투표·세션 정합성, Gzip ETag/304) | [🚀 v5.4.1 릴리즈 노트 바로가기](docs/16_release_notes_v5.4.1_ko.md) |
 | **17. v5.5.0 릴리즈 노트** | 포챔스 레귤레이션 M-D(Ver. 1.3.0) 공식 284마리·신규 메가진화 4종·실전 도구 10종·타오르는불꽃 승계·독폭주 2.0배 등 배틀 엔진 최신화 | [🚀 v5.5.0 릴리즈 노트 바로가기](docs/17_release_notes_v5.5.0_ko.md) |
+| **18. v5.5.1 릴리즈 노트** | 채널 검색·방송 URL 조회·최근 채널 19세 연령 제한 실시간 판별(`🔞 19세` 배지), 방제/시청자 수 표시 및 성인 쿠키 원클릭 연결 UX | [🚀 v5.5.1 릴리즈 노트 바로가기](docs/18_release_notes_v5.5.1_ko.md) |
+
+## 🌟 v5.5.1 주요 신규 및 개선 사항 (What's New in v5.5.1)
+
+- **🔍 검색·방송 URL 조회·상태 API 19세 실시간 병렬 판별**: `/api/chzzk/search`에서 `withFirstChannelContent=true`와 병렬 `live-status` 조회(8스레드 + 15초 TTL 캐시)를 결합해 검색 결과와 URL/ID 직접 입력 시 `isAdult`, 방송 제목, 카테고리, 시청자 수를 즉시 반환하며, 미인증 19세 방송 `404` 오동작을 정확한 `403` 안내로 교정했습니다.
+- **🔞 검색 카드 · 요약 헤더 · 최근 채널 19세 배지 시각화**: 검색 카드에 아바타 **`19`** 코너 배지·**`🔞 19세`** 배지·방제·시청자 수·쿠키 준비 상태를 표시하고, 검색 헤더 요약(`🔞 19세 N`)과 최근 채널 칩(`🔞19`)·상단 라이브 배지에도 실시간 반영합니다.
+- **🔑 쿠키 미설정 시 원클릭 안내 흐름**: 쿠키 없이 `🔞 19세` 카드를 클릭하면 검색 화면 하단 19세 쿠키 패널과 안내 배너가 자동으로 열리며, 쿠키 입력 즉시 카드가 연결 가능 상태로 갱신되어 원클릭 입장할 수 있습니다.
 
 ## 🌟 v5.5.0 주요 신규 및 개선 사항 (What's New in v5.5.0)
 
